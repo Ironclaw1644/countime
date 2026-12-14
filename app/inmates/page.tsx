@@ -5,7 +5,7 @@ import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { pageMetadata } from '@/lib/seo';
 import { STATE_NAME } from '@/lib/facilities';
 import {
-  DISTRICT_LABEL,
+  SENTENCED_IN,
   FILTERS,
   PAGE_SIZE,
   fullName,
@@ -117,7 +117,7 @@ export default async function InmatesPage({ searchParams }: { searchParams: Prom
                     <label htmlFor="from" className="mb-1.5 block text-sm text-ink-soft">Sentenced in</label>
                     <select id="from" name="from" defaultValue={from} className={field}>
                       <option value="">Anywhere listed</option>
-                      {Object.entries(DISTRICT_LABEL).map(([k, v]) => (
+                      {Object.entries(SENTENCED_IN).sort((a, b) => a[1].localeCompare(b[1])).map(([k, v]) => (
                         <option key={k} value={k}>{v}</option>
                       ))}
                     </select>
@@ -144,8 +144,8 @@ export default async function InmatesPage({ searchParams }: { searchParams: Prom
 
           {rows.length === 0 ? (
             <p className="max-w-prose py-12 text-lg leading-relaxed text-ink-soft">
-              Nobody on this list matches. We started with people sentenced in New England and Puerto Rico, so most
-              people in federal prison aren&rsquo;t here yet. The{' '}
+              Nobody on this list matches. We&rsquo;re still adding people, and not everyone in federal prison is here
+              yet. The{' '}
               <a href="https://www.bop.gov/inmateloc/" target="_blank" rel="noopener noreferrer" className="text-accent underline underline-offset-4">
                 Bureau of Prisons locator
               </a>{' '}

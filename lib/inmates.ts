@@ -1,4 +1,5 @@
 import 'server-only';
+import { STATE_NAME } from './facilities';
 import { supabaseAdmin } from './supabase-admin';
 
 /**
@@ -56,13 +57,8 @@ const COLS =
   'reg,first_name,middle_name,last_name,suffix,age,sex,facility_code,release_label,release_date,race,sentenced_on,sentence_months,case_types,district,bop_checked_at';
 export const PAGE_SIZE = 36;
 
-export const DISTRICT_LABEL: Record<string, string> = {
-  MA: 'Massachusetts',
-  ME: 'Maine',
-  NH: 'New Hampshire',
-  RI: 'Rhode Island',
-  PR: 'Puerto Rico',
-};
+/** State (or territory) of the federal court that sentenced someone. */
+export const SENTENCED_IN: Record<string, string> = { ...STATE_NAME, GU: 'Guam', VI: 'U.S. Virgin Islands' };
 
 const title = (s: string) =>
   s.toLowerCase().replace(/(^|[\s\-'’])(\p{L})/gu, (_, a: string, b: string) => a + b.toUpperCase());
@@ -170,7 +166,7 @@ export async function searchInmates(q: InmateQuery, prisons: Prison[]): Promise<
     }
   }
   if (q.prison && /^[A-Z0-9]{3}$/.test(q.prison)) query = query.eq('facility_code', q.prison);
-  if (q.from && q.from in DISTRICT_LABEL) query = query.eq('district', q.from);
+  if (q.from && q.from in SENTENCED_IN) query = query.eq('district', q.from);
   const start = (q.page - 1) * PAGE_SIZE;
   const { data, error, count } = await query
     .order('last_name')
