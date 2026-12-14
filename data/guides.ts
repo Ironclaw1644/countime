@@ -169,11 +169,11 @@ export const GUIDES: Guide[] = [
       'A Bureau of Prisons rule effective September 30, 2026 lets First Step Act time credits start when your federal sentence starts, not when you reach your prison. What changed, who it helps, and what is still unsettled.',
     readingTime: 6,
     published: '2026-09-26',
-    updated: '2026-09-26',
+    updated: '2026-12-13',
     lede:
-      'Starting September 30, 2026, the Bureau of Prisons’ regulation says you begin earning First Step Act time credits once your federal sentence starts. Before, it said earning began only when you arrived at the prison BOP sent you to. If you stayed locked up after sentencing, that can add weeks or months of earning time.',
+      'Since September 30, 2026, the Bureau of Prisons’ regulation says you begin earning First Step Act time credits once your federal sentence starts. Before, it said earning began only when you arrived at the prison BOP sent you to. If you stayed locked up after sentencing, that can add weeks or months of earning time.',
     keyFacts: [
-      { label: 'Takes effect', value: 'September 30, 2026' },
+      { label: 'In effect since', value: 'September 30, 2026' },
       { label: 'Published', value: 'Aug. 31, 2026, 91 FR 55740' },
       { label: 'Type', value: 'Interim final rule' },
       { label: 'Changes', value: '28 CFR 523.42(a) and 523.44(a)(3)' },
@@ -183,7 +183,7 @@ export const GUIDES: Guide[] = [
         heading: 'What changed',
         blocks: [
           {
-            p: 'The Bureau of Prisons published an interim final rule in the Federal Register on August 31, 2026 (91 FR 55740, FR Doc. 2026-17752). It takes effect September 30, 2026.',
+            p: 'The Bureau of Prisons published an interim final rule in the Federal Register on August 31, 2026 (91 FR 55740, FR Doc. 2026-17752). It took effect September 30, 2026.',
             cite: ['fr-2026-17752'],
           },
           {
@@ -255,7 +255,7 @@ export const GUIDES: Guide[] = [
             cite: ['fr-2026-17752'],
           },
           {
-            p: 'The Supreme Court case. Maxwell v. Dinis (No. 25-5930) is set for argument November 2, 2026. It asks whether a claim about applying First Step Act credits toward a halfway house or home confinement can be brought in a federal habeas petition under 28 U.S.C. § 2241. It isn’t about when credits start. It is about how people can take BOP’s credit decisions to court.',
+            p: 'The Supreme Court case. Maxwell v. Dinis (No. 25-5930) was argued November 2, 2026. The Court’s docket showed no decision as of December 13, 2026. It asks whether a claim about applying First Step Act credits toward a halfway house or home confinement can be brought in a federal habeas petition under 28 U.S.C. § 2241. It isn’t about when credits start. It is about how people can take BOP’s credit decisions to court.',
             cite: ['scotus-25-5930'],
           },
         ],
@@ -272,7 +272,7 @@ export const GUIDES: Guide[] = [
     ],
     faqs: [
       {
-        q: 'When does the new First Step Act credit rule take effect?',
+        q: 'When did the new First Step Act credit rule take effect?',
         a: 'September 30, 2026. BOP published it on August 31, 2026 as an interim final rule (91 FR 55740).',
       },
       {
@@ -281,7 +281,7 @@ export const GUIDES: Guide[] = [
       },
       {
         q: 'Does the rule help me if I was sentenced before September 30, 2026?',
-        a: 'The rule doesn’t say. It takes effect September 30, 2026 and is silent about earlier time. Ask your unit team how your credits were counted, and use the calculator to see your date both ways.',
+        a: 'The rule doesn’t say. It took effect September 30, 2026 and is silent about earlier time. Ask your unit team how your credits were counted, and use the calculator to see your date both ways.',
       },
       {
         q: 'I self-surrendered. Does this change anything for me?',

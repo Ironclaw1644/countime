@@ -62,7 +62,7 @@ const METHOD: { step: string; body: string; cite: SourceId[] }[] = [
 const UNSETTLED = [
   {
     t: 'Earning before arrival',
-    b: 'From September 30, 2026, an interim rule lets credits start when the sentence starts, including time held waiting to be moved, instead of on arrival. BOP says you still have to be in assigned programming, it’s an interim rule taking comments, and it doesn’t say whether days before September 30 count. Pick “Old rule” in the calculator to see the date if they don’t.',
+    b: 'From September 30, 2026, an interim rule lets credits start when the sentence starts, including time held waiting to be moved, instead of on arrival. BOP says you still have to be in assigned programming, it’s an interim rule that could still change, and it doesn’t say whether days before September 30 count. Pick “Old rule” in the calculator to see the date if they don’t.',
     cite: ['fr-2026-17752'] as SourceId[],
   },
   {
@@ -87,7 +87,7 @@ const UNSETTLED = [
   },
   {
     t: 'A case before the Supreme Court',
-    b: 'Maxwell v. Dinis (No. 25-5930), set for argument November 2, 2026, asks whether people can use a habeas petition to challenge how credits were applied to halfway-house or home-confinement placement. It’s about how those claims get to court, not the math.',
+    b: 'Maxwell v. Dinis (No. 25-5930), argued November 2, 2026 and still undecided as of December 13, 2026, asks whether people can use a habeas petition to challenge how credits were applied to halfway-house or home-confinement placement. It’s about how those claims get to court, not the math.',
     cite: [] as SourceId[],
   },
 ];
