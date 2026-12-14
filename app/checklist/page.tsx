@@ -169,7 +169,7 @@ export default function ChecklistPage() {
               </li>
               <li>
                 <a
-                  href="https://www.bop.gov/policy/progstat/5100_008cn.pdf"
+                  href="https://www.bop.gov/policy/progstat/5100_008_cn-3.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="underline-offset-2 hover:underline"
