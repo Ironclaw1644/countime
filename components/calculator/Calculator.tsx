@@ -272,8 +272,8 @@ export function Calculator() {
               onChange={(v) => update({ priorExactDays: v })}
             />
             <NumberField
-              label="30-day periods at 10 before 15 applies"
-              hint="BOP’s handout uses 7. Only matters for minimum/low risk."
+              label="30-day periods at 10 after you reach prison"
+              hint="BOP uses 7: a first risk check within 28 days of arriving, then a second 180 days later. Only matters for minimum/low risk."
               value={input.basePeriods}
               min={0}
               max={240}
@@ -393,7 +393,7 @@ function Results({ result: r }: { result: CalcResult }) {
               <Row
                 label="FSA time credits earned"
                 value={`${r.ftc.earnedByRelease.toLocaleString()} days`}
-                sub={`Earned from ${fmtDate(r.earningFrom)}. ${r.ftc.canApply ? '10 per 30 days, then 15 after the first seven periods.' : `${r.ftc.ratePer30} per 30 days.`}`}
+                sub={`Earned from ${fmtDate(r.earningFrom)}. ${r.ftc.canApply ? `${r.earningFrom < r.arrival ? '10 per 30 days until you reach prison. Then 10' : '10'} for your first ${r.input.basePeriods} periods there, then 15.` : `${r.ftc.ratePer30} per 30 days.`}`}
                 cite={r.earningFrom < r.arrival ? ['usc-3632d4', 'ps-5410', 'fr-2026-17752'] : ['usc-3632d4', 'ps-5410']}
               />
             )}

@@ -31,7 +31,7 @@ export const GUIDE_SOURCES: Record<GuideSourceId, Omit<Source, 'id'> & { id: Gui
     id: 'bop-handout',
     cite: 'BOP, FSA Time Credit Application Guide (2026)',
     title: 'FSA Time Credit Application Guide (handout)',
-    url: 'https://www.bop.gov/resources/docs/fsa_time_credit_handout.pdf',
+    url: 'https://www.bop.gov/inmates/fsa/docs/fsa_time_credit_handout.pdf',
     quote:
       'All inmates come in earning at a rate of ten days per thirty days of programming. … The first 365 days of earned FSA Credits can be applied toward an early release to Supervised Release. Any credits earned beyond that first year are applied toward an earlier transfer to a Halfway House or Home Confinement.',
   },
@@ -314,7 +314,7 @@ export const GUIDES: Guide[] = [
             cite: ['ps-5410'],
           },
           {
-            p: 'The Bureau’s own guide says everyone starts at the 10-day rate and, in its worked examples, moves to 15 after the seventh 30-day block, once the assessments have confirmed a minimum or low risk level.',
+            p: 'The Bureau’s own guide says everyone starts at the 10-day rate and, in its worked examples, moves to 15 after the seventh 30-day block at the prison, once two assessments have confirmed a minimum or low risk level. Those blocks count from arrival, because that’s where the assessments happen. Medium and high risk stay at 10.',
             cite: ['bop-handout'],
           },
           {

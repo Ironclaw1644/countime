@@ -39,7 +39,7 @@ const METHOD: { step: string; body: string; cite: SourceId[] }[] = [
   },
   {
     step: 'FSA time credits',
-    body: '10 days for every 30 days of successful participation, 15 for minimum and low risk. Like BOP’s own projection, we count completed 30-day periods, start everyone at 10 and switch to 15 after the seventh period, and stop earning at transfer. Under the rule in effect from September 30, 2026, earning starts the day the sentence starts. Under the old rule it started on arrival at the prison. The calculator shows both when they differ.',
+    body: '10 days for every 30 days of successful participation, 15 for minimum and low risk. Like BOP’s own projection, we count completed 30-day periods and stop earning at transfer. Time waiting to reach prison earns 10. Once there, everyone earns 10 for seven more periods, until the second risk check. Then minimum and low risk move to 15. Medium and high stay at 10. Under the rule in effect from September 30, 2026, earning starts the day the sentence starts. Under the old rule it started on arrival at the prison. The calculator shows both when they differ.',
     cite: ['usc-3632d4', 'cfr-523-42', 'ps-5410', 'fr-2026-17752'],
   },
   {
@@ -67,8 +67,8 @@ const UNSETTLED = [
   },
   {
     t: 'When the 15-day rate starts',
-    b: 'The statute gives 15 days per 30 after two consecutive minimum/low assessments. BOP’s worked examples switch after the seventh 30-day period; real assessment dates vary.',
-    cite: ['usc-3632d4', 'ps-5410'] as SourceId[],
+    b: 'The statute gives 15 days per 30 after two consecutive minimum/low assessments. Those checks happen at your prison: one within 28 days of arriving, the next 180 days later (90 if you have under a year left). BOP’s examples switch after the seventh 30-day period from arrival, so we count from arrival too. Real dates vary.',
+    cite: ['usc-3632d4', 'cfr-523-42', 'ps-5410'] as SourceId[],
   },
   {
     t: '“365 days” or “12 months”',

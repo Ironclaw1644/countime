@@ -13,7 +13,7 @@
  *      time credits — capped by PS 5331.02's sentence-length table.
  *   4. FSA time credits, projected the way BOP's 2026 "FSA Time Credit
  *      Application Guide" does it: per completed 30 days served (PS 5410.01
- *      §8), 10 each for the first seven increments and 15 after for minimum/
+ *      §8), 10 each until the second risk assessment and 15 after for minimum/
  *      low risk. The transfer happens on the first day credits earned equal
  *      what is left of the term (§ 3624(g)(1)(A)); up to 12 months of them
  *      go to early supervised release (§ 3624(g)(3)), the rest to prerelease
@@ -21,7 +21,10 @@
  *      Earning starts when the sentence commences under the interim rule
  *      effective Sept. 30, 2026 (91 FR 55740), or on arrival at the
  *      designated prison under the old rule; both are computed so the page
- *      can show the difference.
+ *      can show the difference. Time earned before arrival is always at 10:
+ *      both assessments happen at the designated prison (28 and 180 days after
+ *      arrival, BOP's seven increments), so that clock starts at arrival, not
+ *      at sentencing.
  *   5. Second Chance Act placement (§ 3624(c)) is added on top of the FTC days,
  *      as PS 5410.01 describes the RRC/HC referral: Five-Factor days plus the
  *      FTC days not used for supervised release. BOP decides that number; the
@@ -78,7 +81,7 @@ export type CalcInput = {
   supervisedRelease: boolean;
   /** Share of time in earning status, 0–1. BOP's projection assumes 1. */
   participation: number;
-  /** 30-day increments at the base 10 before the +5 applies (min/low). BOP's handout uses 7. */
+  /** 30-day increments at the base 10, counted from arrival at the prison, before the +5 applies (min/low). BOP's handout uses 7. */
   basePeriods: number;
   /** Plans to complete RDAP and is eligible for the § 3621(e) reduction. */
   rdap: boolean;
@@ -320,12 +323,17 @@ function project(input: CalcInput, rule: FtcRule): Omit<CalcResult, 'compare'> {
   //    community on time credits". The transfer date is the first day on which
   //    days served plus credits earned reach the release date.
   const minLow = input.risk === 'minimum' || input.risk === 'low';
+  // Increments completed on the way to the prison. They earn 10 and don't use
+  // up the seven that run from arrival to the second assessment.
+  const transitPeriods = Math.floor(
+    (Math.max(0, diffDays(arrivalDate, earnFrom)) * input.participation) / RULES.ftcPeriodDays,
+  );
   const creditsAfter = (daysServed: number): number => {
     if (!input.fsaEligible) return 0;
     const earning = Math.max(0, daysServed - earningDelayDays) * input.participation;
     const n = Math.floor(earning / RULES.ftcPeriodDays);
     if (!minLow) return n * RULES.ftcBaseDaysPer30;
-    const base = Math.min(n, input.basePeriods);
+    const base = Math.min(n, transitPeriods + input.basePeriods);
     return base * RULES.ftcBaseDaysPer30 + (n - base) * (RULES.ftcBaseDaysPer30 + RULES.ftcBonusDaysPer30);
   };
 
@@ -335,7 +343,7 @@ function project(input: CalcInput, rule: FtcRule): Omit<CalcResult, 'compare'> {
       'Not eligible to earn or apply credits: the offense is on the § 3632(d)(4)(D) list, or there is a final order of removal (§ 3632(d)(4)(E)).';
   } else if (!minLow) {
     blocker =
-      'Credits are earned at 10 days per 30, but BOP applies them only once the PATTERN risk is minimum or low (or a warden approves a petition), and gives medium- and high-risk people no projected FSA date (PS 5410.01).';
+      'Medium and high risk earn 10 days per 30 and never move to 15. The credits can’t be used until the risk level comes down to low or minimum, unless the warden approves a request. That starts with your case manager and unit team, and BOP policy calls it highly unusual. BOP doesn’t give a projected FSA date for medium or high (PS 5410.01).';
   }
   const canApply = !blocker;
 

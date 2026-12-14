@@ -11,7 +11,7 @@
  *    First Step Act", Table 1, Alternative 3 rows (the method BOP adopted).
  *    https://www.federalregister.gov/documents/2022/02/11/2022-02876/good-conduct-time-credit-under-the-first-step-act
  *  - FTC: BOP "FSA Time Credit Application Guide" handout (2026).
- *    https://www.bop.gov/resources/docs/fsa_time_credit_handout.pdf
+ *    https://www.bop.gov/inmates/fsa/docs/fsa_time_credit_handout.pdf
  *  - RDAP tiers: BOP Program Statement 5331.02 CN-3 §11.
  */
 import {
@@ -203,18 +203,20 @@ eq('Nothing entered: 0 days', priorCustodyDays('2026-06-15', 0, 0, 0), 0);
   const nu = run({ ...base, rule: 'new' });
   eq('New rule: sentence commences at sentencing when remanded', nu.commenced, '2025-01-01');
   eq('New rule: earning starts at commencement', nu.earningFrom, '2025-01-01');
-  // Earning from Jan 1, 2025 is exactly BOP's handout Example 2.
-  eq('New rule: same placement as handout ex. 2', nu.ftc.prereleaseDate, '2027-12-02');
+  // Two periods at 10 on the way, seven at 10 counted from arrival (the
+  // assessments happen at the prison), then 15. On day 1,075 that is 35
+  // periods: 9×10 + 26×15 = 480, and 1,075 + 480 = the 1,555 days to the GCT date.
+  eq('New rule: placement with transit at 10', nu.ftc.prereleaseDate, '2027-12-12');
   eq('New rule: same release as handout ex. 2', nu.projectedRelease, '2028-04-05');
 
   const old = run({ ...base, rule: 'old' });
   eq('Old rule: earning starts on arrival', old.earningFrom, '2025-03-02');
   // 34 periods reached on day 1,080 (60 + 30×34): 1,080 + 475 credits = 1,555
-  // days to the GCT date, 15 days later than the new rule's day 1,065.
-  eq('Old rule: placement 15 days later', old.ftc.prereleaseDate, '2027-12-17');
+  // days to the GCT date, 5 days later than the new rule's day 1,075.
+  eq('Old rule: placement date', old.ftc.prereleaseDate, '2027-12-17');
   eq('Old rule: credits by placement', old.ftc.earnedByRelease, 475);
   eq('Old rule: supervised release unchanged (12-month cap reached either way)', old.projectedRelease, '2028-04-05');
-  eq('Comparison: new rule gains 15 days', nu.compare?.newRuleGainDays, 15);
+  eq('Comparison: new rule gain', nu.compare?.newRuleGainDays, 5);
   eq('Comparison names the other rule', nu.compare?.rule, 'old');
 
   const assumed = run({ sentenced: '2026-11-02', startMode: 'custody', arrived: '' });
@@ -224,6 +226,22 @@ eq('Nothing entered: 0 days', priorCustodyDays('2026-06-15', 0, 0, 0), 0);
   const surrender = run({ ...at('2025-01-01'), years: 5, risk: 'low' });
   eq('Self-surrender: nothing to compare, both rules start the same day', surrender.compare, null);
   eq('Rule effective date (91 FR 55740)', RULES.ftcRuleEffective, '2026-09-30');
+}
+
+// ── 13b. Transit earns 10 and doesn't use up the seven periods at prison ──
+// BOP's handout: "Within the first 28 days" of arrival for the first
+// assessment, the second 180 days later, and 15 only after that.
+{
+  const c = (over: Partial<CalcInput>) => run({ startMode: 'custody', sentenced: '2025-01-01', arrived: '2025-07-01', years: 10, risk: 'low', ...over });
+  const low = c({});
+  const days = (Date.parse(low.ftc.prereleaseDate!) - Date.parse('2025-01-01')) / 86_400_000;
+  const n = Math.floor(days / 30);
+  // Jan 1 → Jul 1 is 181 days = 6 whole periods on the way, plus 7 at the prison.
+  eq('181 days on the way: 13 periods at 10, the rest at 15', low.ftc.earnedByRelease, 13 * 10 + (n - 13) * 15);
+  const med = c({ risk: 'medium' });
+  eq('Medium: 10 for every period, never 15', med.ftc.earnedByRelease % 10, 0);
+  eq('Medium: not applied', med.ftc.canApply, false);
+  eq('High: not applied', c({ risk: 'high' }).ftc.canApply, false);
 }
 
 // ── 14. Links shared before round 2 still open ────────────────────────────
