@@ -18,11 +18,16 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: false, error: 'bad_json' }, { status: 400 });
   }
   if (str(b?.company, 10)) return NextResponse.json({ ok: true, hidden: false });
-  const reg = str(b?.reg, 9);
-  if (!/^\d{5}-\d{3}$/.test(reg)) return NextResponse.json({ ok: false, error: 'bad_reg' }, { status: 400 });
   if (!isSupabaseConfigured()) return NextResponse.json({ ok: false, error: 'not_configured' }, { status: 503 });
 
   const db = supabaseAdmin();
+  const id = str(b?.id, 36);
+  let reg = str(b?.reg, 12).replace(/\D/g, '').replace(/^(\d{5})(\d{3})$/, '$1-$2');
+  if (/^[0-9a-f-]{36}$/.test(id)) {
+    const { data } = await db.from('inmates').select('reg').eq('public_id', id).maybeSingle();
+    reg = (data as { reg: string } | null)?.reg ?? '';
+  }
+  if (!/^\d{5}-\d{3}$/.test(reg)) return NextResponse.json({ ok: false, error: 'bad_reg' }, { status: 400 });
   const ip_hash = hashIp(req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? req.headers.get('x-real-ip'));
   const since = new Date(Date.now() - 86_400_000).toISOString();
   let recent = AUTO_HIDE_PER_DAY; // no address to count by: send to review

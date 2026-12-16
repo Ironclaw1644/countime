@@ -10,7 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
     { path: '', priority: 1 },
     { path: '/calculator', priority: 1 },
-    { path: '/inmates', priority: 0.9 },
+    { path: '/prisoners', priority: 0.9 },
     { path: '/facilities', priority: 0.9 },
     { path: '/news', priority: 0.8 },
     { path: '/guides', priority: 0.8 },

@@ -7,7 +7,7 @@ export type NavItem = { href: string; label: string; note?: string; cta?: boolea
 
 export const NAV: NavItem[] = [
   { href: '/calculator', label: 'Release calculator', note: 'New', cta: true },
-  { href: '/inmates', label: 'Find someone', note: 'New' },
+  { href: '/prisoners', label: 'Get a name', note: 'New' },
   { href: '/facilities', label: 'Facilities' },
   { href: '/handbooks', label: 'Handbooks' },
   { href: '/checklist', label: 'Prepare' },

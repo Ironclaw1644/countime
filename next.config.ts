@@ -8,6 +8,7 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      { source: '/inmates/:path*', destination: '/prisoners', permanent: false },
       // One canonical host. Both are attached to the Vercel project, so
       // without this they would serve the same pages at two URLs.
       {

@@ -22,11 +22,11 @@ export const metadata = pageMetadata({
 const FAQS = [
   {
     q: 'What is a Federal Prison Camp (FPC)?',
-    a: 'A minimum-security federal facility for inmates with the lowest level of risk and the lowest level of security needs. Most have no fence; many house people convicted of non-violent, white-collar offenses.',
+    a: 'A minimum-security federal facility for prisoners with the lowest level of risk and the lowest level of security needs. Most have no fence; many house people convicted of non-violent, white-collar offenses.',
   },
   {
     q: 'What is the 500-mile rule?',
-    a: 'The Bureau of Prisons aims to designate inmates within 500 miles of their release residence when possible. It is a guideline, not a guarantee — bed space, security level, and program needs all factor in.',
+    a: 'The Bureau of Prisons aims to designate prisoners within 500 miles of their release residence when possible. It is a guideline, not a guarantee — bed space, security level, and program needs all factor in.',
   },
   {
     q: 'What is RDAP?',
@@ -34,15 +34,15 @@ const FAQS = [
   },
   {
     q: 'What is an A&O handbook?',
-    a: 'The Admission & Orientation handbook is given to every inmate in their first week at a facility. It explains rules, routines, mail, visiting, the commissary, and how to request things. Reading the handbook for the receiving facility before arrival is one of the most useful things a family can do.',
+    a: 'The Admission & Orientation handbook is given to every prisoner in their first week at a facility. It explains rules, routines, mail, visiting, the commissary, and how to request things. Reading the handbook for the receiving facility before arrival is one of the most useful things a family can do.',
   },
   {
     q: 'What is a "self-surrender"?',
-    a: 'When the court allows it, the inmate reports themselves to the designated facility on the date specified in the Judgment & Commitment order rather than being taken into custody at sentencing. Most white-collar inmates self-surrender.',
+    a: 'When the court allows it, the person reports to the designated facility on the date specified in the Judgment & Commitment order rather than being taken into custody at sentencing. Most white-collar inmates self-surrender.',
   },
   {
     q: 'How do I find someone in BOP custody?',
-    a: 'The BOP’s Inmate Locator at bop.gov/inmateloc returns the assigned facility and projected release date. There is sometimes a delay between sentencing and the designation appearing.',
+    a: 'The BOP’s prisoner locator at bop.gov/inmateloc returns the assigned facility and projected release date. There is sometimes a delay between sentencing and the designation appearing.',
   },
 ];
 
@@ -53,9 +53,9 @@ const LINKS = [
     note: 'Official directory of every BOP facility.',
   },
   {
-    title: 'BOP Inmate Locator',
+    title: 'BOP prisoner locator',
     href: 'https://www.bop.gov/inmateloc/',
-    note: 'Find the facility and projected release date for a federal inmate.',
+    note: 'Find the facility and projected release date for a federal prisoner.',
   },
   {
     title: 'BOP RDAP overview',

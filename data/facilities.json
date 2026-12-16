@@ -672,7 +672,7 @@
     "bopUrl": "https://www.bop.gov/locations/institutions/hon/",
     "handbookUrl": "https://www.bop.gov/locations/institutions/hon/hon_ao-handbook.pdf",
     "handbookCheckedAt": "2026-08-23",
-    "notes": "Federal Detention Center holding pre-trial and short-sentence inmates serving the District of Hawaii and the Pacific. Houses men and women in separate units.",
+    "notes": "Federal Detention Center holding pre-trial and short-sentence prisoners serving the District of Hawaii and the Pacific. Houses men and women in separate units.",
     "region": "West"
   },
   {
@@ -1001,7 +1001,7 @@
     "bopUrl": "https://www.bop.gov/locations/institutions/lex/",
     "handbookUrl": "https://www.bop.gov/locations/institutions/lex/lex_ao-handbook.pdf",
     "handbookCheckedAt": "2026-08-23",
-    "notes": "Women's satellite camp (Atwood Hall) adjacent to FMC Lexington. Houses minimum-security female inmates.",
+    "notes": "Women's satellite camp (Atwood Hall) adjacent to FMC Lexington. Houses minimum-security female prisoners.",
     "region": "South"
   },
   {
@@ -2352,7 +2352,7 @@
     "bopUrl": "https://www.bop.gov/locations/institutions/crw/",
     "handbookUrl": "https://www.bop.gov/locations/institutions/crw/crw_ao-handbook.pdf",
     "handbookCheckedAt": "2026-08-23",
-    "notes": "Female-only medical center. Houses inmates of all security levels with medical needs.",
+    "notes": "Female-only medical center. Houses prisoners of all security levels with medical needs.",
     "region": "South"
   },
   {

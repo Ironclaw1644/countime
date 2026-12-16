@@ -168,7 +168,7 @@ export function FacilityTooltip({ facility, distanceMiles, onClose }: Props) {
             <Chip icon={faShieldHeart}>RDAP at parent prison</Chip>
           )}
           {facility.totalPopulation && (
-            <Chip>~{facility.totalPopulation} inmates</Chip>
+            <Chip>~{facility.totalPopulation} prisoners</Chip>
           )}
         </div>
 

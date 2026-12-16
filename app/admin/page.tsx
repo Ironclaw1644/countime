@@ -4,21 +4,21 @@ import { Container } from '@/components/ui/Container';
 import { Button } from '@/components/ui/Button';
 import { adminConfigured, isAdmin } from '@/lib/admin-auth';
 import { supabaseAdmin } from '@/lib/supabase-admin';
-import { fullName } from '@/lib/inmates';
+import { fullName } from '@/lib/prisoners';
 import { login, logout, setHidden } from './actions';
 
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = { title: 'Admin', robots: { index: false, follow: false } };
 
 type Row = {
-  reg: string; first_name: string; middle_name: string; last_name: string; suffix: string;
-  facility_code: string; district: string; hidden: boolean; hidden_reason: string | null;
+  public_id: string; reg: string; first_name: string; middle_name: string; last_name: string; suffix: string;
+  facility_code: string; district: string | null; hidden: boolean; hidden_reason: string | null;
   left_at: string | null; left_reason: string | null;
 };
 type Removal = { id: string; reg: string; relationship: string | null; email: string | null; note: string | null; auto_hidden: boolean; created_at: string };
 type Check = { id: number; ran_at: string; checked: number; came_in: number; left_released: number; left_halfway_or_home: number; left_other: number; moved: number; listed_after: number };
 
-const ROW = 'reg,first_name,middle_name,last_name,suffix,facility_code,district,hidden,hidden_reason,left_at,left_reason';
+const ROW = 'public_id,reg,first_name,middle_name,last_name,suffix,facility_code,district,hidden,hidden_reason,left_at,left_reason';
 const WHO: Record<string, string> = { self: 'The person', family: 'Family or friend', attorney: 'Their lawyer', victim: 'Harmed by this person', other: 'Someone else' };
 const LEFT: Record<string, string> = { released: 'Released', halfway_or_home: 'Halfway house or home', not_in_custody: 'Not in custody' };
 const input = 'h-12 w-full rounded border border-rule-strong bg-paper-raised px-3 text-base text-ink focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent';
@@ -89,7 +89,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     <Container className="grid gap-14 py-10 sm:py-14">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl text-ink">Inmate list admin</h1>
+          <h1 className="text-3xl text-ink">Prisoner list admin</h1>
           <p className="mt-2 text-ink-soft">{n(live.count)} showing, {n(hidden.count)} hidden, {n(left.count)} no longer in prison</p>
         </div>
         <form action={logout}><Button type="submit" variant="ghost">Sign out</Button></form>
@@ -136,7 +136,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
               <div>
                 {p.hidden || p.left_at
                   ? <span className="text-lg text-ink">{fullName(p)}</span>
-                  : <Link href={`/inmates/${p.reg}`} className="text-lg text-ink underline-offset-4 hover:underline">{fullName(p)}</Link>}
+                  : <Link href={`/prisoners/${p.public_id}`} className="text-lg text-ink underline-offset-4 hover:underline">{fullName(p)}</Link>}
                 <p className="text-sm text-ink-muted">{p.reg} · {p.facility_code} · {status(p)}</p>
               </div>
               <Toggle reg={p.reg} hide={!p.hidden} label={p.hidden ? 'Put back' : 'Hide'} />

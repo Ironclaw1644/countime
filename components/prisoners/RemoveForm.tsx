@@ -6,7 +6,8 @@ import { Button } from '@/components/ui/Button';
 const input =
   'w-full rounded border border-rule-strong bg-paper-raised px-3 py-2.5 text-base text-ink focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent';
 
-export function RemoveForm({ reg }: { reg: string }) {
+/** On someone's page the id is known. On the standalone page they type the register number. */
+export function RemoveForm({ id }: { id?: string }) {
   const [state, setState] = useState<'idle' | 'sending' | 'hidden' | 'queued' | 'error'>('idle');
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -14,11 +15,12 @@ export function RemoveForm({ reg }: { reg: string }) {
     const d = new FormData(e.currentTarget);
     setState('sending');
     try {
-      const res = await fetch('/api/inmates/remove', {
+      const res = await fetch('/api/take-down', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          reg,
+          id,
+          reg: d.get('reg'),
           relationship: d.get('relationship'),
           email: d.get('email'),
           note: d.get('note'),
@@ -33,12 +35,18 @@ export function RemoveForm({ reg }: { reg: string }) {
     }
   }
 
-  if (state === 'hidden') return <p role="status" className="text-lg text-ink">Done. This page is down.</p>;
+  if (state === 'hidden') return <p role="status" className="text-lg text-ink">Done. The name is off the list.</p>;
   if (state === 'queued')
     return <p role="status" className="text-lg text-ink">We got your request and will review it by hand.</p>;
 
   return (
     <form onSubmit={onSubmit} className="grid max-w-xl gap-4">
+      {!id && (
+        <div>
+          <label htmlFor="reg" className="mb-1.5 block text-sm text-ink-soft">Register number</label>
+          <input id="reg" name="reg" required inputMode="numeric" pattern="\d{5}-?\d{3}" title="8 digits, like 12345-678" autoComplete="off" className={input} />
+        </div>
+      )}
       <div>
         <label htmlFor="relationship" className="mb-1.5 block text-sm text-ink-soft">Who are you?</label>
         <select id="relationship" name="relationship" className={input} defaultValue="family">
@@ -62,7 +70,7 @@ export function RemoveForm({ reg }: { reg: string }) {
       </div>
       {state === 'error' && <p role="alert" className="text-sm text-state-warn">That didn&rsquo;t go through. Please try again.</p>}
       <Button type="submit" variant="outline" size="lg" disabled={state === 'sending'}>
-        {state === 'sending' ? 'Taking it down…' : 'Take this page down'}
+        {state === 'sending' ? 'Taking it down…' : 'Take it down'}
       </Button>
     </form>
   );
