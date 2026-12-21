@@ -1,3 +1,5 @@
+import { PICKER_LIVE } from '@/lib/flags';
+import { notFound } from 'next/navigation';
 import { Container } from '@/components/ui/Container';
 import { RemoveForm } from '@/components/prisoners/RemoveForm';
 import { pageMetadata } from '@/lib/seo';
@@ -10,6 +12,7 @@ export const metadata = pageMetadata({
 });
 
 export default function TakeDownPage() {
+  if (!PICKER_LIVE) notFound();
   return (
     <Container width="narrow" className="py-12 sm:py-16">
       <h1 className="text-3xl text-ink">Take a name down</h1>

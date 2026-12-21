@@ -228,7 +228,7 @@ export default async function HomePage() {
                 <span>The rules, in plain words.</span>
               </h2>
               <ul className="mt-10 border-t border-rule">
-                {GUIDES.map((g, i) => (
+                {GUIDES.filter((g) => g.topic !== 'send').map((g, i) => (
                   <li key={g.slug} data-reveal={String(i + 1)} className="border-b border-rule">
                     <Link href={`/guides/${g.slug}`} className="group grid grid-cols-[2.5rem_1fr] gap-4 py-6">
                       <span className="tabular pt-1 text-sm text-ink-faint transition-colors group-hover:text-accent">

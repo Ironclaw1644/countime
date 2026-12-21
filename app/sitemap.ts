@@ -3,6 +3,7 @@ import { getAllFacilities } from '@/lib/facilities';
 import { getAllInsideTerms } from '@/lib/inside-terms';
 import { SITE_URL } from '@/lib/site';
 import { GUIDES } from '@/data/guides';
+import { PICKER_LIVE } from '@/lib/flags';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -10,7 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
     { path: '', priority: 1 },
     { path: '/calculator', priority: 1 },
-    { path: '/prisoners', priority: 0.9 },
+    ...(PICKER_LIVE ? [{ path: '/prisoners', priority: 0.9 }] : []),
     { path: '/facilities', priority: 0.9 },
     { path: '/news', priority: 0.8 },
     { path: '/guides', priority: 0.8 },

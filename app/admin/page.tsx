@@ -1,3 +1,5 @@
+import { PICKER_LIVE } from '@/lib/flags';
+import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Container } from '@/components/ui/Container';
@@ -36,6 +38,7 @@ function Toggle({ reg, hide, label }: { reg: string; hide: boolean; label: strin
 }
 
 export default async function AdminPage({ searchParams }: { searchParams: Promise<{ e?: string; q?: string }> }) {
+  if (!PICKER_LIVE) notFound();
   const sp = await searchParams;
   if (!(await isAdmin())) {
     return (

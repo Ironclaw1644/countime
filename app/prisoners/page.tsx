@@ -1,3 +1,5 @@
+import { PICKER_LIVE } from '@/lib/flags';
+import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { Container } from '@/components/ui/Container';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
@@ -26,6 +28,7 @@ const field =
   'h-12 w-full rounded border border-rule-strong bg-paper-raised px-3 text-base text-ink focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent';
 
 export default async function PrisonersPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  if (!PICKER_LIVE) notFound();
   const sp = await searchParams;
   const params = new URLSearchParams(Object.entries(sp).flatMap(([k, v]) => [v ?? []].flat().map((x) => [k, x] as [string, string])));
   const c = readChoices(params);

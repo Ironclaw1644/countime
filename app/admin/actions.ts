@@ -1,5 +1,6 @@
 'use server';
 
+import { PICKER_LIVE } from '@/lib/flags';
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { isAdmin, signIn, signOut } from '@/lib/admin-auth';
@@ -8,6 +9,7 @@ import { supabaseAdmin } from '@/lib/supabase-admin';
 const text = (f: FormData, k: string) => String(f.get(k) ?? '').trim();
 
 export async function login(form: FormData) {
+  if (!PICKER_LIVE) redirect('/');
   const result = await signIn(String(form.get('password') ?? ''));
   redirect(result === 'ok' ? '/admin' : `/admin?e=${result}`);
 }
@@ -19,6 +21,7 @@ export async function logout() {
 
 /** Hide or restore one person, and close any open takedown requests for them. */
 export async function setHidden(form: FormData) {
+  if (!PICKER_LIVE) redirect('/');
   if (!(await isAdmin())) redirect('/admin');
   const reg = text(form, 'reg');
   const hide = text(form, 'hide') === '1';

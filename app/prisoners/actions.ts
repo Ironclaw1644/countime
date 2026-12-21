@@ -1,11 +1,13 @@
 'use server';
 
+import { PICKER_LIVE } from '@/lib/flags';
 import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { choicesQuery, pickPerson, readChoices } from '@/lib/prisoners';
 import { hashIp } from '@/lib/subscribers';
 
 export async function pick(form: FormData) {
+  if (!PICKER_LIVE) redirect('/');
   const choices = readChoices(form);
   const q = choicesQuery(choices);
   const back = (why: string) => `/prisoners?${q ? `${q}&` : ''}msg=${why}`;

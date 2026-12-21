@@ -32,7 +32,7 @@ export default function GuidesPage() {
             </div>
             <p className="max-w-prose text-lg leading-relaxed text-ink-soft">
               Short explainers on the parts of a federal sentence that decide when
-              someone comes home. Every statement links to the statute, regulation
+              someone comes home, and on writing and sending things to someone inside. Every statement links to the statute, regulation
               or Bureau of Prisons document it comes from.
             </p>
           </div>

@@ -8,6 +8,7 @@ import { TallyMark } from '@/components/ui/Tally';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { FaqList } from '@/components/seo/FaqList';
 import { GUIDES, GUIDE_SOURCES, getGuide, type Block, type GuideSourceId } from '@/data/guides';
+import { PICKER_LIVE } from '@/lib/flags';
 import { SCRIPTURE } from '@/data/scripture';
 import { JsonLd, articleLd, faqLd, pageMetadata } from '@/lib/seo';
 
@@ -20,8 +21,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const g = getGuide(slug);
   if (!g) return { title: 'Guide not found' };
   return pageMetadata({
-    title: g.title,
-    description: g.description,
+    title: g.seoTitle ?? g.title,
+    ogTitle: g.title,
+    description: g.seoDescription ?? g.description,
     path: `/guides/${g.slug}`,
     type: 'article',
     publishedTime: g.published,
@@ -73,8 +75,8 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             </dl>
           )}
           <p className="mt-8 text-xs text-ink-muted">
-            Updated <time dateTime={guide.updated}>{fmt(guide.updated)}</time> · Every statement is linked to the
-            law or Bureau of Prisons document it comes from.
+            Updated <time dateTime={guide.updated}>{fmt(guide.updated)}</time> · {guide.topic === 'send' ? 'The rules are' : 'Every statement is'} linked to the
+            law or Bureau of Prisons document {guide.topic === 'send' ? 'they come' : 'it comes'} from.
           </p>
         </Container>
       </header>
@@ -103,15 +105,15 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
                   </a>
                 </li>
               </ol>
-              <Link
-                href="/calculator"
+              {(guide.topic !== 'send' || PICKER_LIVE) && <Link
+                href={guide.topic === 'send' ? '/prisoners' : '/calculator'}
                 className="mt-10 block border border-rule bg-paper-raised p-5 transition-colors hover:border-accent"
               >
-                <span className="eyebrow !text-accent">Calculator</span>
+                <span className="eyebrow !text-accent">{guide.topic === 'send' ? 'Get a name' : 'Calculator'}</span>
                 <span className="mt-2 block font-display text-lg font-semibold leading-snug tracking-[-0.02em] text-ink">
-                  See these rules applied to one sentence →
+                  {guide.topic === 'send' ? 'Don’t know anyone inside? Get a name →' : 'See these rules applied to one sentence →'}
                 </span>
-              </Link>
+              </Link>}
             </nav>
           </aside>
 
@@ -163,8 +165,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
                 })}
               </ol>
               <p className="mt-8 text-xs leading-relaxed text-ink-muted">
-                This guide explains public law and Bureau of Prisons policy. It is not legal advice, and the
-                Bureau computes the official dates. Sources were read on {fmt(guide.updated)}.
+                This guide explains public law and Bureau of Prisons policy. It is not legal advice{guide.topic === 'send' ? ', and each prison can have its own rules' : ', and the Bureau computes the official dates'}. Sources were read on {fmt(guide.updated)}.
               </p>
             </section>
 

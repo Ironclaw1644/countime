@@ -1,3 +1,4 @@
+import { PICKER_LIVE } from '@/lib/flags';
 import type { Metadata } from 'next';
 import { cache } from 'react';
 import { notFound } from 'next/navigation';
@@ -18,6 +19,7 @@ const load = cache(getPrisoner);
 type Props = { params: Promise<{ id: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  if (!PICKER_LIVE) notFound();
   const found = await load((await params).id);
   if (!found) return { title: 'Not listed', robots: { index: false } };
   const n = fullName(found.person);
@@ -31,6 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function PrisonerPage({ params, searchParams }: Props) {
+  if (!PICKER_LIVE) notFound();
   const found = await load((await params).id);
   if (!found) notFound();
   const { person, prison } = found;

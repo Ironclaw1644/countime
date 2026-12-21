@@ -23,7 +23,15 @@ export type GuideSourceId =
   | 'bop-designations'
   | 'cfr-550-56'
   | 'fr-2022-gct'
-  | 'scotus-25-5930';
+  | 'scotus-25-5930'
+  | 'cfr-506-2'
+  | 'cfr-540-14'
+  | 'cfr-540-15'
+  | 'cfr-540-71'
+  | 'cfr-545-11'
+  | 'ps-5265'
+  | 'bop-communications'
+  | 'bop-trulincs';
 
 export const GUIDE_SOURCES: Record<GuideSourceId, Omit<Source, 'id'> & { id: GuideSourceId }> = {
   ...(SOURCES as Record<keyof typeof SOURCES, Omit<Source, 'id'> & { id: GuideSourceId }>),
@@ -137,6 +145,70 @@ export const GUIDE_SOURCES: Record<GuideSourceId, Omit<Source, 'id'> & { id: Gui
     quote:
       'Whether a claim regarding application of time credits under the First Step Act of 2018 … seeking accelerated transfer to a halfway house or home confinement, can be brought in a habeas petition under 28 U. S. C. §2241.',
   },
+  'cfr-506-2': {
+    id: 'cfr-506-2',
+    cite: '28 CFR § 506.2',
+    title: 'Mailing a deposit to a commissary account',
+    url: 'https://www.ecfr.gov/current/title-28/chapter-V/subchapter-A/part-506/section-506.2',
+    quote:
+      'The deposit envelope must not contain any enclosures intended for delivery to the inmate. We may dispose of any enclosure. … The deposit must be in the form of a money order made out to the inmate\'s full name and complete register number.',
+  },
+  'cfr-540-14': {
+    id: 'cfr-540-14',
+    cite: '28 CFR § 540.14',
+    title: 'General correspondence',
+    url: 'https://www.ecfr.gov/current/title-28/chapter-V/subchapter-C/part-540/subpart-B/section-540.14',
+    quote:
+      'Institution staff shall open and inspect all incoming general correspondence. Incoming general correspondence may be read as frequently as deemed necessary to maintain security or monitor a particular problem confronting an inmate.',
+  },
+  'cfr-540-15': {
+    id: 'cfr-540-15',
+    cite: '28 CFR § 540.15',
+    title: 'Restricted general correspondence',
+    url: 'https://www.ecfr.gov/current/title-28/chapter-V/subchapter-C/part-540/subpart-B/section-540.15',
+    quote:
+      'The Warden may place an inmate on restricted general correspondence based on misconduct or as a matter of classification. Determining factors include the inmate\'s: … Attempting to solicit funds or items (e.g., samples), or subscribing to a publication without paying for the subscription',
+  },
+  'cfr-540-71': {
+    id: 'cfr-540-71',
+    cite: '28 CFR § 540.71',
+    title: 'Incoming publications',
+    url: 'https://www.ecfr.gov/current/title-28/chapter-V/subchapter-C/part-540/subpart-F/section-540.71',
+    quote:
+      'At all Bureau institutions, an inmate may receive hardcover publications and newspaper only from the publisher, from a book club, or from a bookstore. … At medium security, high security, and administrative institutions, an inmate may receive softcover publications … only from the publisher, from a book club, or from a bookstore.',
+  },
+  'cfr-545-11': {
+    id: 'cfr-545-11',
+    cite: '28 CFR § 545.11',
+    title: 'Inmate Financial Responsibility Program',
+    url: 'https://www.ecfr.gov/current/title-28/chapter-V/subchapter-C/part-545/subpart-B/section-545.11',
+    quote:
+      'The unit team shall then exclude from its assessment $75.00 a month deposited into the inmate\'s trust fund account.',
+  },
+  'ps-5265': {
+    id: 'ps-5265',
+    cite: 'BOP Program Statement 5265.14',
+    title: 'Correspondence',
+    url: 'https://www.bop.gov/policy/progstat/5265_014.pdf',
+    quote:
+      'ordinarily an inmate is not permitted to receive through the mail a personal photograph in which the subject is nude, displays genitalia or female breasts, or when the photo depicts sexual suggestive acts … The Warden or designee must give prior approval for an inmate to receive or send a package',
+  },
+  'bop-communications': {
+    id: 'bop-communications',
+    cite: 'BOP, Community Ties',
+    title: 'Mail, email, packages and money',
+    url: 'https://www.bop.gov/inmates/communications.jsp',
+    quote:
+      'Funds sent between 7:00 a.m. - 9:00 p.m. EST are posted within 2-4 hours. … Inmate\'s eight-digit register number with no spaces or dashes, followed immediately by the inmate\'s last name (example: 12345678DOE). … Messages can only contain text and no attachments are permitted.',
+  },
+  'bop-trulincs': {
+    id: 'bop-trulincs',
+    cite: 'BOP, TRULINCS',
+    title: 'Electronic messaging',
+    url: 'https://www.bop.gov/inmates/trulincs.jsp',
+    quote:
+      'Inmates can only send and receive electronic messages from individuals on their approved contact list.',
+  },
 };
 
 export type Block =
@@ -149,6 +221,11 @@ export type Guide = {
   title: string;
   shortTitle: string;
   description: string;
+  /** What Google and the browser tab show, when people search in other words than we use on the page. */
+  seoTitle?: string;
+  seoDescription?: string;
+  /** 'send' = writing, money, books, photos. Default is the sentence rules. */
+  topic?: 'send';
   readingTime: number;
   published: string;
   updated: string;
@@ -681,6 +758,432 @@ export const GUIDES: Guide[] = [
       },
     ],
     related: ['how-first-step-act-time-credits-work'],
+  },
+  {
+    slug: 'write-a-prisoner-free',
+    topic: 'send',
+    title: 'Write a prisoner for free: no account, no fees',
+    shortTitle: 'Write a prisoner for free',
+    seoTitle: 'Write a Prisoner for Free: How to Write a Federal Inmate',
+    description:
+      'You don’t need an app or a pen pal site to write someone in federal prison. How to find them, address the envelope and get your letter through.',
+    seoDescription:
+      'Write a prisoner for free, with no app, account or fees. How to find a federal inmate’s mailing address, what to put on the envelope and what gets a letter rejected.',
+    readingTime: 3,
+    published: '2026-12-20',
+    updated: '2026-12-20',
+    lede:
+      'All it takes is paper, a stamp, their full name and their register number. You can find both on the Bureau of Prisons website, and nobody has to sign up for anything.',
+    sections: [
+      {
+        heading: 'Find their name, number and prison',
+        blocks: [
+          {
+            p: 'Search their name in the locator at bop.gov/inmateloc. It shows their register number, which looks like 12345-678, and the prison they’re in. Check it right before you mail anything, because people get moved.',
+          },
+          {
+            p: 'Then open that prison’s page on bop.gov and look for the mail address. It’s often a P.O. box, and it can be different from the street address.',
+          },
+        ],
+      },
+      {
+        heading: 'Address the envelope',
+        blocks: [
+          {
+            list: [
+              'Line 1: their full name and register number',
+              'Line 2: the name of the prison',
+              'Line 3: the P.O. box or street the prison lists for mail',
+              'Line 4: city, state and ZIP code',
+              'Top left corner: your own name and address',
+            ],
+          },
+          {
+            p: 'Use their legal name, not a nickname.',
+          },
+        ],
+      },
+      {
+        heading: 'What happens to your letter',
+        blocks: [
+          {
+            p: 'Staff open and inspect all regular mail, and they can read it. Write it knowing someone else may see it.',
+            cite: ['cfr-540-14'],
+          },
+          {
+            p: 'A warden can reject mail that has threats, codes, escape or crime plans, or sexual material that’s considered a safety problem.',
+            cite: ['cfr-540-14'],
+          },
+          {
+            p: 'Don’t put money in the letter. Deposits go to a separate address.',
+            cite: ['cfr-506-2'],
+          },
+        ],
+      },
+      {
+        heading: 'What about email?',
+        blocks: [
+          {
+            p: 'Federal prisons have an email system, but you can’t start the conversation. The person inside has to add you to their contact list first, then you get a message asking if you accept. That’s why a letter with your email address in it is a good first step.',
+            cite: ['bop-trulincs'],
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Does it cost anything to write someone in federal prison?',
+        a: 'Just the paper, envelope and stamp. The locator is free, and you don’t need an account anywhere.',
+      },
+      {
+        q: 'Do I have to know the person?',
+        a: 'Not usually. Most people in federal prison can get mail from anyone. Some are limited to an approved list.',
+      },
+      {
+        q: 'Should I use my home address?',
+        a: 'You need a return address. If you’d rather not share where you live, use a P.O. box.',
+      },
+    ],
+    related: ['prison-pen-pals', 'send-photos-to-federal-inmate', 'send-money-to-federal-inmate'],
+  },
+  {
+    slug: 'prison-pen-pals',
+    topic: 'send',
+    title: 'Prison pen pals: how to start, and how to stay safe',
+    shortTitle: 'Prison pen pals',
+    seoTitle: 'Prison Pen Pals: How to Write an Inmate Safely',
+    description:
+      'What to say in a first letter to someone in prison, what to keep private, and what to do if they ask for money.',
+    seoDescription:
+      'Prison pen pals, step by step: what to write in a first letter to an inmate, what to keep private, and what to do if an inmate asks for money.',
+    readingTime: 4,
+    published: '2026-12-20',
+    updated: '2026-12-20',
+    lede:
+      'A letter can be the best part of someone’s week. Keep the first one short, be honest about what you’re offering, and don’t start something you can’t keep up.',
+    sections: [
+      {
+        heading: 'What to say in the first letter',
+        blocks: [
+          {
+            list: [
+              'Your first name and how you got theirs',
+              'Why you’re writing: friendship, faith, or just to say hello',
+              'A little about your life: work, music, sports, a book you liked',
+              'One or two easy questions',
+              'How often you can really write',
+            ],
+          },
+          {
+            p: 'You don’t have to ask what they did. If you want to know before you write, federal court records are public. Look first, then decide.',
+          },
+        ],
+      },
+      {
+        heading: 'What to keep to yourself at first',
+        blocks: [
+          {
+            list: [
+              'Your home address. A P.O. box works.',
+              'Your bank, card and Social Security numbers',
+              'Your workplace and your kids’ names or school',
+              'Photos you wouldn’t want passed around',
+            ],
+          },
+          {
+            p: 'Staff can read regular mail, so nothing in a letter is fully private.',
+            cite: ['cfr-540-14'],
+          },
+        ],
+      },
+      {
+        heading: 'If they ask for money',
+        blocks: [
+          {
+            p: 'You never owe anyone money for writing. A pen pal who asks for it early, has an emergency every week, or wants you to pay a third person is a reason to stop.',
+          },
+          {
+            p: 'It can cost them, too. Asking people for money or items is one of the things that can get someone’s mail limited to an approved list.',
+            cite: ['cfr-540-15'],
+          },
+        ],
+      },
+      {
+        heading: 'If you need to stop',
+        blocks: [
+          {
+            p: 'Say so in one kind letter instead of going quiet. They have no way to know why the mail stopped. If someone won’t leave you alone, write to the warden of that prison.',
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Can I email or call a prison pen pal?',
+        a: 'Only after they add you to their contact list from inside. A letter comes first.',
+      },
+      {
+        q: 'How long does mail take?',
+        a: 'It depends on the prison. Staff have to open and inspect it, so give it longer than normal mail.',
+      },
+      {
+        q: 'Can I send a gift?',
+        a: 'Not a package from home, unless the prison approved it first. Books from a store and money on their account are both allowed.',
+      },
+    ],
+    related: ['write-a-prisoner-free', 'send-books-to-federal-inmate', 'send-photos-to-federal-inmate'],
+  },
+  {
+    slug: 'send-money-to-federal-inmate',
+    topic: 'send',
+    title: 'How to send money to someone in federal prison',
+    shortTitle: 'Sending money',
+    seoTitle: 'How to Send Money to a Federal Inmate (3 Ways)',
+    description:
+      'Three ways to put money on someone’s books in federal prison: Western Union, MoneyGram or a money order. The exact codes, and how long each takes.',
+    seoDescription:
+      'Three ways to send money to a federal inmate: Western Union, MoneyGram or a money order. The exact account number, codes, address and how long each one takes.',
+    readingTime: 4,
+    published: '2026-12-20',
+    updated: '2026-12-20',
+    lede:
+      'Federal prisons take money three ways, and the first two usually post the same day. Get the name and number exactly right, because money sent to the wrong account may not come back.',
+    keyFacts: [
+      { label: 'Fastest', value: 'Western Union or MoneyGram' },
+      { label: 'Posts in', value: '2 to 4 hours, 7 a.m. to 9 p.m. Eastern' },
+      { label: 'Account number', value: '8 digits + last name' },
+      { label: 'By mail', value: 'Money order, no cash' },
+    ],
+    sections: [
+      {
+        heading: 'Before you send',
+        blocks: [
+          {
+            p: 'Look them up at bop.gov/inmateloc. They have to have arrived at a federal prison already. You need their full legal name and their register number.',
+            cite: ['bop-communications'],
+          },
+          {
+            p: 'The account number is the 8-digit register number with no dash, then the last name, with no space. If John Doe is 12345-678, it’s 12345678DOE.',
+            cite: ['bop-communications'],
+          },
+        ],
+      },
+      {
+        heading: 'Western Union',
+        blocks: [
+          {
+            list: [
+              'Online at send2corrections.com, in the Send2Corrections app, or at a Western Union location',
+              'Account number: 8 digits and last name, like 12345678DOE',
+              'Attention line: their full legal name',
+              'Code city: FBOP, DC',
+            ],
+            cite: ['bop-communications'],
+          },
+        ],
+      },
+      {
+        heading: 'MoneyGram',
+        blocks: [
+          {
+            list: [
+              'Online at moneygram.com, up to $300, or at a MoneyGram location',
+              'Company name: Federal Bureau of Prisons, Washington, DC',
+              'Receive code: 7932',
+              'Account number: 8 digits and last name, like 12345678DOE',
+              'Beneficiary: their full legal name',
+            ],
+            cite: ['bop-communications'],
+          },
+        ],
+      },
+      {
+        heading: 'By mail',
+        blocks: [
+          {
+            p: 'Send a money order made out to their full name and register number. Cash and personal checks aren’t accepted. This goes to one national address, not to the prison:',
+            cite: ['cfr-506-2', 'bop-communications'],
+          },
+          {
+            list: [
+              'Federal Bureau of Prisons',
+              'Their full legal name',
+              'Their 8-digit register number',
+              'Post Office Box 474701',
+              'Des Moines, Iowa 50947-0001',
+            ],
+            cite: ['bop-communications'],
+          },
+          {
+            p: 'Put your name and address on the envelope. Don’t add a letter or photos, because they get thrown away. Money orders that aren’t from the post office are held for 15 days.',
+            cite: ['bop-communications'],
+          },
+        ],
+      },
+      {
+        heading: 'How much to send',
+        blocks: [
+          {
+            p: 'If they owe restitution or fines, staff look at the money coming in when they set the payment plan. The first $75 a month is left out of that. Ask them what amount helps before you send a lot.',
+            cite: ['cfr-545-11'],
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'How long does it take to show up?',
+        a: 'Western Union and MoneyGram usually post in 2 to 4 hours if you send between 7 a.m. and 9 p.m. Eastern, including holidays. After 9 p.m., it posts at 7 the next morning.',
+      },
+      {
+        q: 'Can I hand cash to them at a visit or mail it to the prison?',
+        a: 'Use one of the three ways above. Cash in the mail isn’t accepted.',
+      },
+      {
+        q: 'Does Countime take a cut?',
+        a: 'No. You pay Western Union, MoneyGram or the post office directly. They set their own fees.',
+      },
+    ],
+    related: ['write-a-prisoner-free', 'send-books-to-federal-inmate', 'send-photos-to-federal-inmate'],
+  },
+  {
+    slug: 'send-books-to-federal-inmate',
+    topic: 'send',
+    title: 'How to send books to someone in federal prison',
+    shortTitle: 'Sending books',
+    seoTitle: 'How to Send Books and Magazines to a Federal Inmate',
+    description:
+      'Who can ship the book, when you can mail a paperback yourself, and what gets turned away at a federal prison.',
+    seoDescription:
+      'How to send books and magazines to a federal inmate: who has to ship them, when you can mail a paperback yourself, and what gets rejected.',
+    readingTime: 3,
+    published: '2026-12-20',
+    updated: '2026-12-20',
+    lede:
+      'The safe way works at every federal prison: order a new paperback from a bookstore or the publisher and have them ship it straight to the prison.',
+    sections: [
+      {
+        heading: 'Who can send it',
+        blocks: [
+          {
+            p: 'Hardcovers and newspapers have to come from the publisher, a book club or a bookstore. That’s the rule at every federal prison.',
+            cite: ['cfr-540-71'],
+          },
+          {
+            p: 'Paperbacks and magazines depend on the security level. At medium, high and administrative prisons, they also have to come from the publisher, a book club or a bookstore. At minimum and low security prisons, anyone can mail a paperback or magazine, including you.',
+            cite: ['cfr-540-71'],
+          },
+        ],
+      },
+      {
+        heading: 'How to order it',
+        blocks: [
+          {
+            list: [
+              'Look them up at bop.gov/inmateloc for their register number and prison',
+              'Use the prison’s mail address, with their full name and register number on the first line',
+              'Pick new, not used, and make sure the store itself ships it',
+              'Skip gift wrap and extras',
+            ],
+          },
+          {
+            p: 'Ask what they want first. Prisons can limit how many books someone keeps.',
+          },
+        ],
+      },
+      {
+        heading: 'What gets turned away',
+        blocks: [
+          {
+            p: 'A warden can reject a book that covers things like making weapons, drugs or alcohol, escaping, or committing crimes, and some sexually explicit material. A book can’t be rejected just because its religious or political views are unpopular.',
+            cite: ['cfr-540-71'],
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Can I mail my own used paperback?',
+        a: 'Only to a minimum or low security prison. Everywhere else, it has to come from a store, book club or publisher.',
+      },
+      {
+        q: 'Can I send a Bible or other religious book?',
+        a: 'Yes. The same shipping rules apply.',
+      },
+      {
+        q: 'Can I send a care package with the book?',
+        a: 'No. Packages from home need written approval from the prison first.',
+      },
+    ],
+    related: ['write-a-prisoner-free', 'send-money-to-federal-inmate', 'send-photos-to-federal-inmate'],
+  },
+  {
+    slug: 'send-photos-to-federal-inmate',
+    topic: 'send',
+    title: 'How to send photos to someone in federal prison',
+    shortTitle: 'Sending photos',
+    seoTitle: 'How to Send Pictures to a Federal Inmate',
+    description:
+      'You can mail printed photos to a federal prison with a regular letter. What’s allowed, what gets sent back, and how to pack them.',
+    seoDescription:
+      'How to send pictures to a federal inmate: mail printed photos with a letter, what photos are not allowed, and why you can’t email them.',
+    readingTime: 2,
+    published: '2026-12-20',
+    updated: '2026-12-20',
+    lede:
+      'Print them, write their name and register number on the back, and mail them with a letter. You can’t email photos to a federal prison.',
+    sections: [
+      {
+        heading: 'What’s allowed',
+        blocks: [
+          {
+            p: 'Everyday photos of family, friends, pets and places are normally fine. Nude and sexually suggestive photos ordinarily aren’t allowed.',
+            cite: ['ps-5265'],
+          },
+          {
+            p: 'Staff inspect everything in the envelope, and a warden can reject anything seen as a security problem. To be safe, skip photos with weapons, drugs or gang signs.',
+            cite: ['cfr-540-14'],
+          },
+        ],
+      },
+      {
+        heading: 'How to mail them',
+        blocks: [
+          {
+            list: [
+              'Use regular printed photos, which are the safest pick',
+              'Write their name and register number on the back of each one',
+              'Send a few at a time, in a normal envelope with a letter',
+              'Don’t use frames, albums, glue, tape or stickers',
+              'Keep your own copies in case one gets lost',
+            ],
+          },
+          {
+            p: 'Prisons can have their own limits on how many photos come in one envelope. Ask the person inside or call the prison if you’re sending a lot.',
+          },
+        ],
+      },
+      {
+        heading: 'Why you can’t email them',
+        blocks: [
+          {
+            p: 'The federal prison email system only carries text. It doesn’t allow attachments.',
+            cite: ['bop-communications'],
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Can I use a photo-printing app?',
+        a: 'Some companies print your photos and mail them for a fee. You don’t need one. Any drugstore print and a stamp does the same thing.',
+      },
+      {
+        q: 'Can I put photos in with a money order?',
+        a: 'No. Money goes to a separate address, and anything extra in that envelope gets thrown away.',
+      },
+    ],
+    related: ['write-a-prisoner-free', 'prison-pen-pals', 'send-books-to-federal-inmate'],
   },
 ];
 

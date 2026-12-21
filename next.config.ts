@@ -1,6 +1,9 @@
 import type { NextConfig } from 'next';
 
+const pickerLive = process.env.VERCEL_ENV !== 'production' || process.env.PICKER_LIVE === '1';
+
 const nextConfig: NextConfig = {
+  env: { NEXT_PUBLIC_PICKER_LIVE: pickerLive ? '1' : '' },
   reactStrictMode: true,
   transpilePackages: ['maplibre-gl'],
   images: {
@@ -8,7 +11,7 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      { source: '/inmates/:path*', destination: '/prisoners', permanent: false },
+      ...(pickerLive ? [{ source: '/inmates/:path*', destination: '/prisoners', permanent: false }] : []),
       // One canonical host. Both are attached to the Vercel project, so
       // without this they would serve the same pages at two URLs.
       {

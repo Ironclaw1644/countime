@@ -1,3 +1,4 @@
+import { PICKER_LIVE } from '@/lib/flags';
 import { NextRequest, NextResponse } from 'next/server';
 import { isSupabaseConfigured, supabaseAdmin } from '@/lib/supabase-admin';
 import { hashIp, isValidEmail } from '@/lib/subscribers';
@@ -11,6 +12,7 @@ const RELATIONSHIPS = ['self', 'family', 'attorney', 'victim', 'other'];
 const str = (v: unknown, max: number) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 
 export async function POST(req: NextRequest) {
+  if (!PICKER_LIVE) return NextResponse.json({ ok: false }, { status: 404 });
   let b: Record<string, unknown>;
   try {
     b = (await req.json()) as Record<string, unknown>;

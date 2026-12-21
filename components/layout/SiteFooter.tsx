@@ -25,7 +25,7 @@ export function SiteFooter() {
       </Container>
 
       <Container width="wide" className="pb-12 pt-20">
-        <div className="grid gap-12 border-t border-rule pt-12 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
+        <div className="grid gap-12 border-t border-rule pt-12 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr_1fr]">
           <div>
             <Link href="/" className="inline-block text-ink transition-opacity hover:opacity-70" aria-label="Countime — home">
               <Logo height={34} />
@@ -55,11 +55,15 @@ export function SiteFooter() {
           <FooterCol
             title="Learn"
             items={[
-              ...GUIDES.map((g) => ({ href: `/guides/${g.slug}`, label: g.shortTitle })),
+              ...GUIDES.filter((g) => g.topic !== 'send').map((g) => ({ href: `/guides/${g.slug}`, label: g.shortTitle })),
               { href: '/the-inside', label: 'The Inside (glossary)' },
               { href: '/news', label: 'First Step Act news' },
               { href: '/updates', label: 'Facility closures & changes' },
             ]}
+          />
+          <FooterCol
+            title="Write and send"
+            items={GUIDES.filter((g) => g.topic === 'send').map((g) => ({ href: `/guides/${g.slug}`, label: g.shortTitle }))}
           />
           <FooterCol
             title="Countime"
