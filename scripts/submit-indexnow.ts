@@ -14,37 +14,21 @@
  *
  * Usage: npm run submit:indexnow
  */
-import { getAllFacilities } from '../lib/facilities';
-import { getAllInsideTerms } from '../lib/inside-terms';
+import sitemap from '../app/sitemap';
 import { SITE_URL } from '../lib/site';
 
 /** Must match the filename in public/ — the endpoint fetches it to prove ownership. */
 const KEY = '3508acf5332693424630a8b929caf38f';
 const ENDPOINT = 'https://api.indexnow.org/indexnow';
 
-const STATIC_PATHS = [
-  '',
-  '/handbooks',
-  '/the-inside',
-  '/checklist',
-  '/updates',
-  '/prep-program',
-  '/resources',
-  '/about',
-  '/contact',
-];
-
-function buildUrlList(): string[] {
-  return [
-    ...STATIC_PATHS.map((p) => `${SITE_URL}${p}`),
-    ...getAllFacilities().map((f) => `${SITE_URL}/facilities/${f.id}`),
-    ...getAllInsideTerms().map((t) => `${SITE_URL}/the-inside/${t.id}`),
-  ];
+/** The live sitemap, so new pages never get left out and private ones never get sent. */
+async function buildUrlList(): Promise<string[]> {
+  return (await sitemap()).map((e) => e.url);
 }
 
 async function main() {
   const host = new URL(SITE_URL).host;
-  const urlList = buildUrlList();
+  const urlList = await buildUrlList();
 
   // Prove the key file is actually live before submitting. A 404 here means the
   // deploy has not landed yet, and IndexNow would reject the whole batch as
