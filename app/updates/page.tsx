@@ -114,7 +114,7 @@ export default function UpdatesPage() {
                             rel="noopener noreferrer"
                             className="mt-3 inline-block text-xs text-accent underline underline-offset-4 hover:text-accent-hover"
                           >
-                            Source — Bureau of Prisons
+                            Source — {f.statusSourceUrl.includes('bop.gov') ? 'Bureau of Prisons' : 'WQAD News'}
                           </a>
                         )}
                       </div>

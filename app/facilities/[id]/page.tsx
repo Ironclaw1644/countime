@@ -41,6 +41,9 @@ import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { JsonLd, pageMetadata } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
 import { distanceMiles } from '@/lib/geo';
+import { MailCard } from '@/components/prisons/MailCard';
+import { PrisonPage } from '@/components/prisons/PrisonPage';
+import { describePrison, getAllPrisons, getMailFor, getPrisonById } from '@/lib/prisons';
 
 const SECURITY_LABEL: Record<Facility['securityLevel'], string> = {
   MINIMUM: 'Minimum',
@@ -51,7 +54,7 @@ const SECURITY_LABEL: Record<Facility['securityLevel'], string> = {
 };
 
 export async function generateStaticParams() {
-  return getAllFacilities().map((f) => ({ id: f.id }));
+  return [...getAllFacilities(), ...getAllPrisons()].map((f) => ({ id: f.id }));
 }
 
 export async function generateMetadata({
@@ -60,6 +63,16 @@ export async function generateMetadata({
   params: Promise<{ id: string }>;
 }): Promise<Metadata> {
   const { id } = await params;
+  const prison = getPrisonById(id);
+  if (prison) {
+    const place = `${prison.city}, ${prison.state}`;
+    return pageMetadata({
+      title: `${prison.name} Federal Prison: Inmate Mail Address & Phone`,
+      ogTitle: `${prison.name} · ${place}`,
+      description: `${describePrison(prison)} in ${place}. Inmate mailing address to copy, phone number, and how to send money, books and photos to someone at ${prison.name}.`,
+      path: `/facilities/${prison.id}`,
+    });
+  }
   const f = getFacilityById(id);
   if (!f) return { title: 'Facility not found' };
   const handbook = f.handbookUrl ? ' and the official A&O handbook' : '';
@@ -77,9 +90,12 @@ export default async function FacilityProfilePage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
+  const prison = getPrisonById(id);
+  if (prison) return <PrisonPage prison={prison} />;
   const facility = getFacilityById(id);
   if (!facility) notFound();
   const parent = parentFacilityLink(facility);
+  const mail = getMailFor(facility.id);
 
   const isHolding = isHoldingFacility(facility);
   const commissary = getCommissaryFor(facility);
@@ -143,7 +159,7 @@ export default async function FacilityProfilePage({
                     rel="noopener noreferrer"
                     className="mt-2 inline-block text-xs text-accent underline underline-offset-4"
                   >
-                    Source — Bureau of Prisons
+                    Source — {facility.statusSourceUrl.includes('bop.gov') ? 'Bureau of Prisons' : 'WQAD News'}
                   </a>
                 )}
               </aside>
@@ -238,6 +254,12 @@ export default async function FacilityProfilePage({
                   )}
                 </dl>
               </Card>
+
+              {mail && (
+                <Card title="Write to someone here">
+                  <MailCard mail={mail} />
+                </Card>
+              )}
 
               {/* Programs */}
               {facility.programs && facility.programs.length > 0 && (
@@ -414,13 +436,12 @@ export default async function FacilityProfilePage({
                     Marshals Service will confirm the exact date and reporting
                     time after BOP designation.
                   </p>
-                ) : (
+                ) : isHolding ? (
                   <p className="mt-2 text-[12px] leading-relaxed text-ink-muted">
                     This is a pre-trial or in-transit facility — it is generally
-                    not a self-surrender destination. BOP designations for
-                    voluntary surrender go to camps and medical centers.
+                    not where people report to start a sentence.
                   </p>
-                )}
+                ) : null}
               </Card>
 
               <Card title="Get in touch">

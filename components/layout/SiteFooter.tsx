@@ -46,7 +46,7 @@ export function SiteFooter() {
             title="Tools"
             items={[
               { href: '/calculator', label: 'First Step Act calculator' },
-              { href: '/facilities', label: 'Facility map & directory' },
+              { href: '/facilities', label: 'Federal prisons by state' },
               { href: '/handbooks', label: 'A&O handbook library' },
               { href: '/checklist', label: 'Self-surrender checklist' },
               { href: '/prep-program', label: 'Surrender Prep Companion' },

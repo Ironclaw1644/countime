@@ -1,4 +1,5 @@
 import facilitiesJson from '@/data/facilities.json';
+import prisonsJson from '@/data/prisons.json';
 import {
   HOLDING_TYPES,
   LIVE_STATUSES,
@@ -25,10 +26,8 @@ export function isHoldingFacility(f: Facility): boolean {
 /**
  * The prison a camp sits beside, ready to display.
  *
- * Countime only carries camp pages, so for all but a couple of camps the
- * parent institution has no page here — linking to `/facilities/<parent>`
- * sent 62 of 64 camp pages to a 404. When the parent is one of the few we do
- * carry, link inside; otherwise show its name and point at the Bureau's own
+ * Main prisons are in data/prisons.json and medical centers are in this file.
+ * When neither has the parent, show its name and point at the Bureau's own
  * page for it, which is what `bopUrl` already is.
  *
  * Every camp in the data is named "<parent> Camp", so the parent's name comes
@@ -41,6 +40,9 @@ export function parentFacilityLink(
 
   const onSite = getFacilityById(f.parentFacility);
   if (onSite) return { name: onSite.name, href: `/facilities/${onSite.id}`, external: false };
+
+  const main = prisonsJson.find((p) => p.bopUrl === f.bopUrl);
+  if (main) return { name: main.name, href: `/facilities/${main.id}`, external: false };
 
   const name = f.name.replace(/ Camp$/, '');
   if (name === f.name || !f.bopUrl) return null;

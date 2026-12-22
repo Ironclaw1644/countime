@@ -12,6 +12,7 @@ import { QuickEstimate } from '@/components/calculator/QuickEstimate';
 import { NewsList } from '@/components/news/NewsList';
 import { RuleCallout } from '@/components/news/RuleCallout';
 import { getAllFacilities, isHoldingFacility, isClosed } from '@/lib/facilities';
+import { getAllPrisons } from '@/lib/prisons';
 import { getNews } from '@/lib/news/feeds';
 import { GUIDES } from '@/data/guides';
 import { scripture } from '@/data/scripture';
@@ -28,8 +29,6 @@ export const metadata = pageMetadata({
   path: '/',
 });
 
-const CHECKED_LABEL = 'August 2026';
-
 const PATHS = [
   {
     href: '/calculator',
@@ -41,9 +40,9 @@ const PATHS = [
   {
     href: '/facilities',
     kicker: 'Locate',
-    title: 'The facility map',
-    body: 'Every federal camp, medical center and holding facility: what’s open, what’s closing, and how far each one is from home.',
-    cta: 'Open the map',
+    title: 'Every federal prison',
+    body: 'The mail address, phone number and security level for each one, by state. Plus a map of camps and medical centers, and what’s closing.',
+    cta: 'Find a prison',
   },
   {
     href: '/checklist',
@@ -83,7 +82,7 @@ export default async function HomePage() {
             <div className="flex flex-wrap items-baseline justify-between gap-4">
               <Eyebrow className="!text-accent">For families facing federal prison</Eyebrow>
               <Eyebrow className="tabular">
-                {live.length} facilities · checked {CHECKED_LABEL}
+                {live.length + getAllPrisons().length} federal prisons and camps
               </Eyebrow>
             </div>
 
@@ -100,8 +99,8 @@ export default async function HomePage() {
                 </h1>
                 <p className="mt-6 max-w-prose text-lg leading-relaxed text-ink-soft">
                   Put in the sentence and see the date with good conduct time and
-                  First Step Act credits. Then get ready for it: a current map of
-                  every federal prison camp, the Bureau&rsquo;s own handbooks, and a
+                  First Step Act credits. Then get ready for it: the address and
+                  phone number of every federal prison, the Bureau&rsquo;s own handbooks, and a
                   surrender checklist. Built for the people who love someone going in.
                 </p>
                 <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -109,7 +108,7 @@ export default async function HomePage() {
                     Open the calculator
                   </ButtonLink>
                   <ButtonLink href="/facilities" size="lg" variant="outline" className="rounded-full">
-                    Find a facility
+                    Find a prison
                   </ButtonLink>
                 </div>
               </div>
@@ -161,7 +160,7 @@ export default async function HomePage() {
       <section className="pb-16 sm:pb-20">
         <Container width="wide">
           <dl className="grid grid-cols-2 border-t border-rule md:grid-cols-4">
-            <Stat n="01" value={live.length} label="Facilities mapped" href="/facilities" />
+            <Stat n="01" value={live.length} label="Camps and centers mapped" href="/facilities" />
             <Stat n="02" value={selfSurrenderCount} label="Take self-surrender" />
             <Stat n="03" value={rdapCount} label="Run RDAP on site" />
             <Stat n="04" value={changedCount} label="Closed or changing" href="/updates" />

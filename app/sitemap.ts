@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { getAllFacilities } from '@/lib/facilities';
+import { getAllPrisons } from '@/lib/prisons';
 import { getAllInsideTerms } from '@/lib/inside-terms';
 import { SITE_URL } from '@/lib/site';
 import { GUIDES } from '@/data/guides';
@@ -39,6 +40,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: f.status === 'CLOSED' ? 0.3 : 0.6,
   }));
 
+  const prisons = getAllPrisons().map((p) => ({
+    url: `${SITE_URL}/facilities/${p.id}`,
+    lastModified: p.populationAsOf ? new Date(p.populationAsOf) : now,
+    changeFrequency: 'monthly' as const,
+    priority: 0.8,
+  }));
+
   const terms = getAllInsideTerms().map((t) => ({
     url: `${SITE_URL}/the-inside/${t.id}`,
     lastModified: now,
@@ -53,5 +61,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  return [...staticRoutes, ...guides, ...facilities, ...terms];
+  return [...staticRoutes, ...guides, ...prisons, ...facilities, ...terms];
 }

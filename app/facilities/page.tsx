@@ -14,28 +14,63 @@ import {
 } from '@/lib/facilities';
 import { JsonLd, pageMetadata } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
-import type { Facility } from '@/types/facility';
+import { getAllPrisons, SECURITY_WORD, WHO } from '@/lib/prisons';
 
 export const metadata = pageMetadata({
-  title: 'Federal prison camp map & directory — every BOP minimum-security facility',
-  ogTitle: 'Every federal prison camp on one map',
+  title: 'Federal prisons by state: every location, inmate mail address & phone',
+  ogTitle: 'Every federal prison, by state',
   description:
-    'Interactive map and state-by-state directory of every federal prison camp, satellite camp, medical center and holding facility — address, phone, RDAP, self-surrender and the official A&O handbook for each.',
+    'Every federal prison by state, from high security to camps. Inmate mailing address, phone number and security level for each one, plus a map of prison camps and medical centers.',
   path: '/facilities',
 });
 
 const STATUS_TONE = { CLOSED: 'closed', CLOSING: 'warn', CONVERTING: 'warn', OPEN: 'neutral' } as const;
 
+interface Row {
+  id: string;
+  name: string;
+  state: string;
+  detail: string;
+  chip?: 'closed' | 'warn' | 'neutral';
+  chipLabel?: string;
+}
+
 export default function FacilitiesPage() {
-  const all = getAllFacilities();
-  const byState = new Map<string, Facility[]>();
+  const camps = getAllFacilities();
+  const prisons = getAllPrisons();
+  const all: Row[] = [
+    ...prisons.map((p) => ({
+      id: p.id,
+      name: p.name,
+      state: p.state,
+      detail: `${SECURITY_WORD[p.security]} security · ${WHO[p.gender]} · ${p.city}`,
+      chip: p.notice ? ('warn' as const) : undefined,
+      chipLabel: p.notice?.label,
+    })),
+    ...camps.map((f) => ({
+      id: f.id,
+      name: f.name,
+      state: f.state,
+      detail: [
+        `${TYPE_LABEL[f.type]} · ${f.city}`,
+        f.handbookUrl && 'A&O handbook',
+        f.rdapAtFacility && 'RDAP',
+        isHoldingFacility(f) && 'holding',
+      ]
+        .filter(Boolean)
+        .join(' · '),
+      chip: f.status !== 'OPEN' ? STATUS_TONE[f.status] : undefined,
+      chipLabel: STATUS_LABEL[f.status],
+    })),
+  ];
+  const byState = new Map<string, Row[]>();
   for (const f of [...all].sort((a, b) => a.name.localeCompare(b.name))) {
     byState.set(f.state, [...(byState.get(f.state) ?? []), f]);
   }
   const states = [...byState.keys()].sort((a, b) =>
     (STATE_NAME[a] ?? a).localeCompare(STATE_NAME[b] ?? b),
   );
-  const live = all.filter((f) => !isClosed(f));
+  const live = camps.filter((f) => !isClosed(f)).length + prisons.length;
 
   return (
     <>
@@ -46,20 +81,21 @@ export default function FacilitiesPage() {
             <div>
               <Eyebrow className="!text-accent">Map &amp; directory</Eyebrow>
               <h1 className="mt-4 text-4xl text-ink lg:text-[4.25rem]">
-                Every federal prison camp on one map
+                Every federal prison, by state
               </h1>
             </div>
             <p className="max-w-prose text-lg leading-relaxed text-ink-soft">
-              {live.length}{' '}minimum-security camps, medical centers and holding
-              facilities, checked against the Bureau of Prisons&rsquo; own directory
-              and population report. Camps that have closed are still listed, so a
-              search by name still gets an answer.
+              {live}{' '}places, from high-security prisons to camps, taken from the
+              Bureau of Prisons&rsquo; own records, with mail addresses and phone
+              numbers. There&rsquo;s also a{' '}
+              <a href="#map" className="text-accent underline underline-offset-4">
+                map of camps, medical centers and holding facilities
+              </a>
+              .
             </p>
           </div>
         </Container>
       </section>
-
-      <MapSection eager />
 
       <section className="py-16 sm:py-24" aria-labelledby="directory">
         <Container width="wide">
@@ -91,13 +127,10 @@ export default function FacilitiesPage() {
                           <span className="font-medium text-ink transition-colors group-hover:text-accent">
                             {f.name}
                           </span>
-                          {f.status !== 'OPEN' && <Chip tone={STATUS_TONE[f.status]}>{STATUS_LABEL[f.status]}</Chip>}
+                          {f.chip && <Chip tone={f.chip}>{f.chipLabel}</Chip>}
                         </span>
                         <span className="mt-0.5 block text-xs text-ink-muted">
-                          {TYPE_LABEL[f.type]} · {f.city}
-                          {f.handbookUrl ? ' · A&O handbook' : ''}
-                          {f.rdapAtFacility ? ' · RDAP' : ''}
-                          {isHoldingFacility(f) ? ' · holding' : ''}
+                          {f.detail}
                         </span>
                       </Link>
                     </li>
@@ -109,10 +142,12 @@ export default function FacilitiesPage() {
         </Container>
       </section>
 
+      <MapSection />
+
       <JsonLd
         data={{
           '@type': 'ItemList',
-          name: 'Federal prison camps and minimum-security facilities',
+          name: 'Federal prisons by state',
           numberOfItems: all.length,
           itemListElement: all.map((f, i) => ({
             '@type': 'ListItem',

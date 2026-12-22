@@ -1,0 +1,1433 @@
+{
+ "fci-allenwood-low": {
+  "lines": [
+   "FCI ALLENWOOD LOW",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 1000",
+   "WHITE DEER, PA 17887"
+  ]
+ },
+ "fci-aliceville": {
+  "lines": [
+   "FCI ALICEVILLE",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 4000",
+   "ALICEVILLE, AL 35442"
+  ]
+ },
+ "fci-allenwood-medium": {
+  "lines": [
+   "FCI ALLENWOOD MEDIUM",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 2000",
+   "WHITE DEER, PA 17887"
+  ]
+ },
+ "usp-allenwood": {
+  "lines": [
+   "USP ALLENWOOD",
+   "U.S. PENITENTIARY",
+   "P.O. BOX 3000",
+   "WHITE DEER, PA 17887"
+  ]
+ },
+ "fci-ashland": {
+  "lines": [
+   "FCI ASHLAND",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 6001",
+   "ASHLAND, KY 41105"
+  ]
+ },
+ "fci-atlanta": {
+  "lines": [
+   "FCI ATLANTA",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 150160",
+   "ATLANTA, GA 30315"
+  ]
+ },
+ "usp-atwater": {
+  "lines": [
+   "USP ATWATER",
+   "U.S. PENITENTIARY",
+   "P.O. BOX 019001",
+   "ATWATER, CA 95301"
+  ]
+ },
+ "fci-bastrop": {
+  "lines": [
+   "FCI BASTROP",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 1010",
+   "BASTROP, TX 78602"
+  ]
+ },
+ "fci-beckley": {
+  "lines": [
+   "FCI BECKLEY",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 350",
+   "BEAVER, WV 25813"
+  ]
+ },
+ "fci-bennettsville": {
+  "lines": [
+   "FCI BENNETTSVILLE",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 52020",
+   "BENNETTSVILLE, SC 29512"
+  ]
+ },
+ "fci-berlin": {
+  "lines": [
+   "FCI BERLIN",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 9000",
+   "BERLIN, NH 03570"
+  ]
+ },
+ "fci-big-spring": {
+  "lines": [
+   "FCI BIG SPRING",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "1900 SIMLER AVE",
+   "BIG SPRING, TX 79720"
+  ]
+ },
+ "fci-beaumont-low": {
+  "lines": [
+   "FCI BEAUMONT LOW",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 26020",
+   "BEAUMONT, TX 77720"
+  ]
+ },
+ "fci-beaumont-medium": {
+  "lines": [
+   "FCI BEAUMONT MEDIUM",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 26040",
+   "BEAUMONT, TX 77720"
+  ]
+ },
+ "usp-beaumont": {
+  "lines": [
+   "USP BEAUMONT",
+   "U.S. PENITENTIARY",
+   "P.O. BOX 26030",
+   "BEAUMONT, TX 77720"
+  ]
+ },
+ "usp-big-sandy": {
+  "lines": [
+   "USP BIG SANDY",
+   "U.S. PENITENTIARY",
+   "P.O. BOX 2068",
+   "INEZ, KY 41224"
+  ]
+ },
+ "fci-butner-medium-ii": {
+  "lines": [
+   "FCI BUTNER MEDIUM II",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 1500",
+   "BUTNER, NC 27509"
+  ]
+ },
+ "fci-butner-low": {
+  "lines": [
+   "FCI BUTNER LOW",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 999",
+   "BUTNER, NC 27509"
+  ]
+ },
+ "fci-butner-medium-i": {
+  "lines": [
+   "FCI BUTNER MEDIUM I",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 1000",
+   "BUTNER, NC 27509"
+  ]
+ },
+ "usp-canaan": {
+  "lines": [
+   "USP CANAAN",
+   "U.S. PENITENTIARY",
+   "P.O. BOX 300",
+   "WAYMART, PA 18472"
+  ]
+ },
+ "usp-coleman-ii": {
+  "lines": [
+   "USP COLEMAN II",
+   "U.S. PENITENTIARY",
+   "P.O. BOX 1034",
+   "COLEMAN, FL 33521"
+  ]
+ },
+ "fci-coleman-low": {
+  "lines": [
+   "FCI COLEMAN LOW",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 1031",
+   "COLEMAN, FL 33521"
+  ]
+ },
+ "fci-coleman-medium": {
+  "lines": [
+   "FCI COLEMAN MEDIUM",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 1032",
+   "COLEMAN, FL 33521"
+  ]
+ },
+ "usp-coleman-i": {
+  "lines": [
+   "USP COLEMAN I",
+   "U.S. PENITENTIARY",
+   "P.O. BOX 1033",
+   "COLEMAN, FL 33521"
+  ]
+ },
+ "fci-cumberland": {
+  "lines": [
+   "FCI CUMBERLAND",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 1000",
+   "CUMBERLAND, MD 21501"
+  ]
+ },
+ "fci-danbury": {
+  "lines": [
+   "FCI DANBURY",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "ROUTE 37",
+   "DANBURY, CT 06811"
+  ]
+ },
+ "fci-edgefield": {
+  "lines": [
+   "FCI EDGEFIELD",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 725",
+   "EDGEFIELD, SC 29824"
+  ]
+ },
+ "fci-elkton": {
+  "lines": [
+   "FCI ELKTON",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 10",
+   "LISBON, OH 44432"
+  ]
+ },
+ "fci-englewood": {
+  "lines": [
+   "FCI ENGLEWOOD",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "9595 WEST QUINCY AVENUE",
+   "LITTLETON, CO 80123"
+  ]
+ },
+ "fci-el-reno": {
+  "lines": [
+   "FCI EL RENO",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 1500",
+   "EL RENO, OK 73036"
+  ]
+ },
+ "fci-estill": {
+  "lines": [
+   "FCI ESTILL",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 699",
+   "ESTILL, SC 29918"
+  ]
+ },
+ "fci-fairton": {
+  "lines": [
+   "FCI FAIRTON",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 420",
+   "FAIRTON, NJ 08320"
+  ]
+ },
+ "fci-florence": {
+  "lines": [
+   "FCI FLORENCE",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 6000",
+   "FLORENCE, CO 81226"
+  ]
+ },
+ "usp-florence-admax": {
+  "lines": [
+   "USP FLORENCE ADMAX",
+   "U.S. PENITENTIARY",
+   "P.O. BOX 8500",
+   "FLORENCE, CO 81226"
+  ]
+ },
+ "usp-florence-high": {
+  "lines": [
+   "USP FLORENCE HIGH",
+   "U.S. PENITENTIARY",
+   "P.O. BOX 7000",
+   "FLORENCE, CO 81226"
+  ]
+ },
+ "fci-forrest-city-medium": {
+  "lines": [
+   "FCI FORREST CITY MEDIUM",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 3000",
+   "FORREST CITY, AR 72336"
+  ]
+ },
+ "fci-forrest-city-low": {
+  "lines": [
+   "FCI FORREST CITY LOW",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 9000",
+   "FORREST CITY, AR 72336"
+  ]
+ },
+ "fci-fort-dix": {
+  "lines": [
+   "FCI FORT DIX",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 2000",
+   "JOINT BASE MDL, NJ 08640"
+  ]
+ },
+ "fci-gilmer": {
+  "lines": [
+   "FCI GILMER",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 6000",
+   "GLENVILLE, WV 26351"
+  ]
+ },
+ "fci-greenville": {
+  "lines": [
+   "FCI GREENVILLE",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 5000",
+   "GREENVILLE, IL 62246"
+  ]
+ },
+ "fci-hazelton": {
+  "lines": [
+   "FCI HAZELTON",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 5000",
+   "BRUCETON MILLS, WV 26525"
+  ],
+  "label": "Men",
+  "also": {
+   "label": "Women",
+   "lines": [
+    "FCI HAZELTON",
+    "SECURE FEMALE FACILITY",
+    "P.O. BOX 3000",
+    "BRUCETON MILLS, WV 26525"
+   ]
+  }
+ },
+ "usp-hazelton": {
+  "lines": [
+   "USP HAZELTON",
+   "U.S. PENITENTIARY",
+   "P.O. BOX 2000",
+   "BRUCETON MILLS, WV 26525"
+  ]
+ },
+ "fci-herlong": {
+  "lines": [
+   "FCI HERLONG",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 800",
+   "HERLONG, CA 96113"
+  ]
+ },
+ "fci-jesup": {
+  "lines": [
+   "FCI JESUP",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "2680 301 SOUTH",
+   "JESUP, GA 31599"
+  ]
+ },
+ "fci-la-tuna": {
+  "lines": [
+   "FCI LA TUNA",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "LA TUNA FSL",
+   "P.O. BOX 3000",
+   "ANTHONY, NM 88021"
+  ]
+ },
+ "usp-lee": {
+  "lines": [
+   "USP LEE",
+   "U.S. PENITENTIARY",
+   "P.O. BOX 305",
+   "JONESVILLE, VA 24263"
+  ]
+ },
+ "fci-lewisburg": {
+  "lines": [
+   "FCI LEWISBURG",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 1000",
+   "LEWISBURG, PA 17837"
+  ]
+ },
+ "fci-lompoc-i": {
+  "lines": [
+   "FCI LOMPOC I",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "3600 GUARD ROAD",
+   "LOMPOC, CA 93436"
+  ]
+ },
+ "fci-lompoc-ii": {
+  "lines": [
+   "FCI LOMPOC II",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "3901 KLEIN BLVD",
+   "LOMPOC, CA 93436"
+  ]
+ },
+ "fci-loretto": {
+  "lines": [
+   "FCI LORETTO",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 1000",
+   "CRESSON, PA 16630"
+  ]
+ },
+ "fci-leavenworth": {
+  "lines": [
+   "FCI LEAVENWORTH",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 1000",
+   "LEAVENWORTH, KS 66048"
+  ]
+ },
+ "fci-manchester": {
+  "lines": [
+   "FCI MANCHESTER",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 4000",
+   "MANCHESTER, KY 40962"
+  ]
+ },
+ "fci-marion": {
+  "lines": [
+   "FCI MARION",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 1000",
+   "MARION, IL 62959"
+  ]
+ },
+ "fci-mcdowell": {
+  "lines": [
+   "FCI MCDOWELL",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 1009",
+   "WELCH, WV 24801"
+  ]
+ },
+ "fci-mckean": {
+  "lines": [
+   "FCI MCKEAN",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 8000",
+   "BRADFORD, PA 16701"
+  ]
+ },
+ "usp-mccreary": {
+  "lines": [
+   "USP MCCREARY",
+   "U.S. PENITENTIARY",
+   "P.O. BOX 3000",
+   "PINE KNOT, KY 42635"
+  ]
+ },
+ "fci-memphis": {
+  "lines": [
+   "FCI MEMPHIS",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 34550",
+   "MEMPHIS, TN 38184"
+  ]
+ },
+ "fci-mendota": {
+  "lines": [
+   "FCI MENDOTA",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 9",
+   "MENDOTA, CA 93640"
+  ]
+ },
+ "fci-miami": {
+  "lines": [
+   "FCI MIAMI",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 779800",
+   "MIAMI, FL 33177"
+  ]
+ },
+ "fci-milan": {
+  "lines": [
+   "FCI MILAN",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 1000",
+   "MILAN, MI 48160"
+  ]
+ },
+ "fci-marianna": {
+  "lines": [
+   "FCI MARIANNA",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 7007",
+   "MARIANNA, FL 32447"
+  ]
+ },
+ "fci-oakdale-ii": {
+  "lines": [
+   "FCI OAKDALE II",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 5010",
+   "OAKDALE, LA 71463"
+  ]
+ },
+ "fci-oakdale-i": {
+  "lines": [
+   "FCI OAKDALE I",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 5000",
+   "OAKDALE, LA 71463"
+  ]
+ },
+ "fci-otisville": {
+  "lines": [
+   "FCI OTISVILLE",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 1000",
+   "OTISVILLE, NY 10963"
+  ]
+ },
+ "fci-oxford": {
+  "lines": [
+   "FCI OXFORD",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 1000",
+   "OXFORD, WI 53952"
+  ]
+ },
+ "fci-pekin": {
+  "lines": [
+   "FCI PEKIN",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 5000",
+   "PEKIN, IL 61555"
+  ]
+ },
+ "fci-petersburg-medium": {
+  "lines": [
+   "FCI PETERSBURG MEDIUM",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 1000",
+   "PETERSBURG, VA 23804"
+  ]
+ },
+ "fci-petersburg-low": {
+  "lines": [
+   "FCI PETERSBURG LOW",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 1000",
+   "PETERSBURG, VA 23804"
+  ]
+ },
+ "fci-phoenix": {
+  "lines": [
+   "FCI PHOENIX",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "37910 N 45TH AVE",
+   "PHOENIX, AZ 85086"
+  ]
+ },
+ "usp-pollock": {
+  "lines": [
+   "USP POLLOCK",
+   "U.S. PENITENTIARY",
+   "P.O. BOX 2099",
+   "POLLOCK, LA 71467"
+  ]
+ },
+ "fci-pollock": {
+  "lines": [
+   "FCI POLLOCK",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 4050",
+   "POLLOCK, LA 71467"
+  ]
+ },
+ "fci-ray-brook": {
+  "lines": [
+   "FCI RAY BROOK",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 900",
+   "RAY BROOK, NY 12977"
+  ]
+ },
+ "fci-safford": {
+  "lines": [
+   "FCI SAFFORD",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 9000",
+   "SAFFORD, AZ 85548"
+  ]
+ },
+ "fci-schuylkill": {
+  "lines": [
+   "FCI SCHUYLKILL",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 759",
+   "MINERSVILLE, PA 17954"
+  ]
+ },
+ "fci-seagoville": {
+  "lines": [
+   "FCI SEAGOVILLE",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 9000",
+   "SEAGOVILLE, TX 75159"
+  ]
+ },
+ "fci-sheridan": {
+  "lines": [
+   "FCI SHERIDAN",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 5000",
+   "SHERIDAN, OR 97378"
+  ]
+ },
+ "fci-sandstone": {
+  "lines": [
+   "FCI SANDSTONE",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 1000",
+   "SANDSTONE, MN 55072"
+  ]
+ },
+ "fci-tallahassee": {
+  "lines": [
+   "FCI TALLAHASSEE",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 5000",
+   "TALLAHASSEE, FL 32314"
+  ]
+ },
+ "fci-tucson": {
+  "lines": [
+   "FCI TUCSON",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 23811",
+   "TUCSON, AZ 85734"
+  ]
+ },
+ "usp-tucson": {
+  "lines": [
+   "USP TUCSON",
+   "U.S. PENITENTIARY",
+   "P.O. BOX 24550",
+   "TUCSON, AZ 85734"
+  ]
+ },
+ "fci-talladega": {
+  "lines": [
+   "FCI TALLADEGA",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "PMB 1000",
+   "TALLADEGA, AL 35160"
+  ]
+ },
+ "fci-texarkana": {
+  "lines": [
+   "FCI TEXARKANA",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 7000",
+   "TEXARKANA, TX 75505"
+  ]
+ },
+ "fci-terre-haute": {
+  "lines": [
+   "FCI TERRE HAUTE",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 33",
+   "TERRE HAUTE, IN 47808"
+  ]
+ },
+ "usp-terre-haute": {
+  "lines": [
+   "USP TERRE HAUTE",
+   "U.S. PENITENTIARY",
+   "P.O. BOX 33",
+   "TERRE HAUTE, IN 47808"
+  ]
+ },
+ "fci-thomson": {
+  "lines": [
+   "FCI THOMSON",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 1002",
+   "THOMSON, IL 61285"
+  ]
+ },
+ "fci-three-rivers": {
+  "lines": [
+   "FCI THREE RIVERS",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 4200",
+   "THREE RIVERS, TX 78071"
+  ]
+ },
+ "fci-victorville-medium-i": {
+  "lines": [
+   "FCI VICTORVILLE MEDIUM I",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 3725",
+   "ADELANTO, CA 92301"
+  ]
+ },
+ "usp-victorville": {
+  "lines": [
+   "USP VICTORVILLE",
+   "U.S. PENITENTIARY",
+   "P.O. BOX 3900",
+   "ADELANTO, CA 92301"
+  ]
+ },
+ "fci-victorville-medium-ii": {
+  "lines": [
+   "FCI VICTORVILLE MEDIUM II",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 3850",
+   "ADELANTO, CA 92301"
+  ]
+ },
+ "fci-waseca": {
+  "lines": [
+   "FCI WASECA",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 1731",
+   "WASECA, MN 56093"
+  ]
+ },
+ "fci-williamsburg": {
+  "lines": [
+   "FCI WILLIAMSBURG",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 340",
+   "SALTERS, SC 29590"
+  ]
+ },
+ "fci-yazoo-city-low-ii": {
+  "lines": [
+   "FCI YAZOO CITY LOW II",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 5000",
+   "YAZOO CITY, MS 39194"
+  ]
+ },
+ "fci-yazoo-city-medium": {
+  "lines": [
+   "FCI YAZOO CITY MEDIUM",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 5000",
+   "YAZOO CITY, MS 39194"
+  ]
+ },
+ "fci-yazoo-city-low": {
+  "lines": [
+   "FCI YAZOO CITY LOW",
+   "FEDERAL CORRECTIONAL INSTITUTION",
+   "P.O. BOX 5000",
+   "YAZOO CITY, MS 39194"
+  ]
+ },
+ "ali-camp": {
+  "lines": [
+   "FCI ALICEVILLE",
+   "SATELLITE PRISON CAMP",
+   "P.O. BOX 487",
+   "ALICEVILLE, AL 35442"
+  ]
+ },
+ "tdg-camp": {
+  "lines": [
+   "FCI TALLADEGA",
+   "SATELLITE PRISON CAMP",
+   "P.O. BOX 2000",
+   "TALLADEGA, AL 35160"
+  ]
+ },
+ "mon": {
+  "lines": [
+   "FPC MONTGOMERY",
+   "FEDERAL PRISON CAMP",
+   "MAXWELL AIR FORCE BASE",
+   "MONTGOMERY, AL 36112"
+  ]
+ },
+ "for-camp": {
+  "lines": [
+   "FCI FORREST CITY LOW",
+   "SATELLITE PRISON CAMP",
+   "P.O. BOX 8000",
+   "FORREST CITY, AR 72336"
+  ]
+ },
+ "phx-camp": {
+  "lines": [
+   "FCI PHOENIX",
+   "SATELLITE PRISON CAMP",
+   "37930 N. 45TH AVE.",
+   "PHOENIX, AZ 85086"
+  ]
+ },
+ "tcp-camp": {
+  "lines": [
+   "USP TUCSON",
+   "SATELLITE PRISON CAMP",
+   "P.O. BOX 24549",
+   "TUCSON, AZ 85734"
+  ]
+ },
+ "her-camp": {
+  "lines": [
+   "FCI HERLONG",
+   "SATELLITE PRISON CAMP",
+   "P.O. BOX 800",
+   "HERLONG, CA 96113"
+  ]
+ },
+ "lom-camp": {
+  "lines": [
+   "FCI LOMPOC II",
+   "SATELLITE PRISON CAMP",
+   "3705 WEST FARM ROAD",
+   "LOMPOC, CA 93436"
+  ]
+ },
+ "men-camp": {
+  "lines": [
+   "FCI MENDOTA",
+   "SATELLITE PRISON CAMP",
+   "P.O. BOX 9",
+   "MENDOTA, CA 93640"
+  ]
+ },
+ "mcc-sandiego": {
+  "lines": [
+   "MCC SAN DIEGO",
+   "METROPOLITAN CORRECTIONAL CENTER",
+   "808 UNION STREET",
+   "SAN DIEGO, CA 92101"
+  ]
+ },
+ "mdc-losangeles": {
+  "lines": [
+   "MDC LOS ANGELES",
+   "METROPOLITAN DETENTION CENTER",
+   "P.O. BOX 531500",
+   "LOS ANGELES, CA 90053"
+  ]
+ },
+ "atw-camp": {
+  "lines": [
+   "USP ATWATER",
+   "SATELLITE PRISON CAMP",
+   "P.O. BOX 019001",
+   "ATWATER, CA 95301"
+  ],
+  "shared": true
+ },
+ "flf-camp": {
+  "lines": [
+   "FCI FLORENCE",
+   "SATELLITE PRISON CAMP",
+   "P.O. BOX 5000",
+   "FLORENCE, CO 81226"
+  ]
+ },
+ "dan-camp": {
+  "lines": [
+   "FCI DANBURY",
+   "SATELLITE PRISON CAMP",
+   "ROUTE 37",
+   "DANBURY, CT 06811"
+  ],
+  "shared": true
+ },
+ "col-camp": {
+  "lines": [
+   "FCI COLEMAN LOW",
+   "SATELLITE PRISON CAMP",
+   "P.O. BOX 1027",
+   "COLEMAN, FL 33521"
+  ]
+ },
+ "mar-camp": {
+  "lines": [
+   "FCI MARIANNA",
+   "SATELLITE PRISON CAMP",
+   "P.O. BOX 7006",
+   "MARIANNA, FL 32447"
+  ]
+ },
+ "mia-camp": {
+  "lines": [
+   "FCI MIAMI",
+   "SATELLITE PRISON CAMP",
+   "P.O. BOX 779800",
+   "MIAMI, FL 33177"
+  ]
+ },
+ "fdc-miami": {
+  "lines": [
+   "FDC MIAMI",
+   "FEDERAL DETENTION CENTER",
+   "P.O. BOX 019120",
+   "MIAMI, FL 33101"
+  ]
+ },
+ "jes-camp": {
+  "lines": [
+   "FCI JESUP",
+   "SATELLITE PRISON CAMP",
+   "2650 301 SOUTH",
+   "JESUP, GA 31599"
+  ]
+ },
+ "fdc-honolulu": {
+  "lines": [
+   "FDC HONOLULU",
+   "FEDERAL DETENTION CENTER",
+   "P.O. BOX 30080",
+   "HONOLULU, HI 96820"
+  ]
+ },
+ "gre-camp": {
+  "lines": [
+   "FCI GREENVILLE",
+   "SATELLITE PRISON CAMP",
+   "P.O. BOX 6000",
+   "GREENVILLE, IL 62246"
+  ]
+ },
+ "marx-camp": {
+  "lines": [
+   "FCI MARION",
+   "SATELLITE PRISON CAMP",
+   "P.O. BOX 1000",
+   "MARION, IL 62959"
+  ]
+ },
+ "pek-camp": {
+  "lines": [
+   "FCI PEKIN",
+   "SATELLITE PRISON CAMP",
+   "P.O. BOX 5000",
+   "PEKIN, IL 61555"
+  ]
+ },
+ "tom-camp": {
+  "lines": [
+   "FCI THOMSON",
+   "SATELLITE PRISON CAMP",
+   "P.O. BOX 1002",
+   "THOMSON, IL 61285"
+  ]
+ },
+ "mcc-chicago": {
+  "lines": [
+   "MCC CHICAGO",
+   "METROPOLITAN CORRECTIONAL CENTER",
+   "71 WEST VAN BUREN STREET",
+   "CHICAGO, IL 60605"
+  ]
+ },
+ "tha-camp": {
+  "lines": [
+   "FCI TERRE HAUTE",
+   "SATELLITE PRISON CAMP",
+   "P.O. BOX 33",
+   "TERRE HAUTE, IN 47808"
+  ]
+ },
+ "lvn-camp": {
+  "lines": [
+   "FCI LEAVENWORTH",
+   "SATELLITE PRISON CAMP",
+   "P.O. BOX 1000",
+   "LEAVENWORTH, KS 66048"
+  ]
+ },
+ "ash-camp": {
+  "lines": [
+   "FCI ASHLAND",
+   "SATELLITE PRISON CAMP",
+   "P.O. BOX 6001",
+   "ASHLAND, KY 41105"
+  ]
+ },
+ "man-camp": {
+  "lines": [
+   "FCI MANCHESTER",
+   "SATELLITE PRISON CAMP",
+   "P.O. BOX 4000",
+   "MANCHESTER, KY 40962"
+  ],
+  "shared": true
+ },
+ "lex": {
+  "lines": [
+   "FMC LEXINGTON",
+   "FEDERAL MEDICAL CENTER",
+   "P.O. BOX 14500",
+   "LEXINGTON, KY 40512"
+  ]
+ },
+ "lex-camp": {
+  "lines": [
+   "FMC LEXINGTON",
+   "SATELLITE PRISON CAMP",
+   "P.O. BOX 14525",
+   "LEXINGTON, KY 40512"
+  ]
+ },
+ "bsy-camp": {
+  "lines": [
+   "USP BIG SANDY",
+   "SATELLITE PRISON CAMP",
+   "P.O. BOX 2068",
+   "INEZ, KY 41224"
+  ]
+ },
+ "mcr-camp": {
+  "lines": [
+   "USP MCCREARY",
+   "SATELLITE PRISON CAMP",
+   "P.O. BOX 3000",
+   "PINE KNOT, KY 42635"
+  ]
+ },
+ "oad-camp": {
+  "lines": [
+   "FCI OAKDALE II",
+   "SATELLITE PRISON CAMP",
+   "P.O. BOX 5010",
+   "OAKDALE, LA 71463"
+  ],
+  "shared": true
+ },
+ "pom-camp": {
+  "lines": [
+   "FCI POLLOCK",
+   "SATELLITE PRISON CAMP",
+   "P.O. BOX 2099",
+   "POLLOCK, LA 71467"
+  ]
+ },
+ "dev": {
+  "lines": [
+   "FMC DEVENS",
+   "FEDERAL MEDICAL CENTER",
+   "P.O. BOX 879",
+   "AYER, MA 01432"
+  ]
+ },
+ "dev-camp": {
+  "lines": [
+   "FMC DEVENS",
+   "SATELLITE PRISON CAMP",
+   "P.O. BOX 879",
+   "AYER, MA 01432"
+  ]
+ },
+ "cum-camp": {
+  "lines": [
+   "FCI CUMBERLAND",
+   "SATELLITE PRISON CAMP",
+   "P.O. BOX 1000",
+   "CUMBERLAND, MD 21501"
+  ]
+ },
+ "rch": {
+  "lines": [
+   "FMC ROCHESTER",
+   "FEDERAL MEDICAL CENTER",
+   "P.O. BOX 4000",
+   "ROCHESTER, MN 55903"
+  ]
+ },
+ "dth": {
+  "lines": [
+   "FPC DULUTH",
+   "FEDERAL PRISON CAMP",
+   "P.O. BOX 1000",
+   "DULUTH, MN 55814"
+  ]
+ },
+ "spg": {
+  "lines": [
+   "MCFP SPRINGFIELD",
+   "FEDERAL MEDICAL CENTER",
+   "P.O. BOX 4000",
+   "SPRINGFIELD, MO 65801"
+  ]
+ },
+ "yaz-camp": {
+  "lines": [
+   "FCI YAZOO CITY LOW",
+   "SATELLITE PRISON CAMP",
+   "P.O. BOX 5000",
+   "YAZOO CITY, MS 39194"
+  ]
+ },
+ "but-camp": {
+  "lines": [
+   "FCI BUTNER MEDIUM I",
+   "SATELLITE PRISON CAMP",
+   "P.O. BOX 1000",
+   "BUTNER, NC 27509"
+  ]
+ },
+ "buh": {
+  "lines": [
+   "FMC BUTNER",
+   "FEDERAL MEDICAL CENTER",
+   "P.O. BOX 1600",
+   "BUTNER, NC 27509"
+  ]
+ },
+ "ber-camp": {
+  "lines": [
+   "FCI BERLIN",
+   "SATELLITE PRISON CAMP",
+   "P.O. BOX 9000",
+   "BERLIN, NH 03570"
+  ],
+  "shared": true
+ },
+ "fai-camp": {
+  "lines": [
+   "FCI FAIRTON",
+   "SATELLITE PRISON CAMP",
+   "P.O. BOX 420",
+   "FAIRTON, NJ 08320"
+  ]
+ },
+ "ftd-camp": {
+  "lines": [
+   "FCI FORT DIX",
+   "SATELLITE PRISON CAMP",
+   "P.O. BOX 2000",
+   "JOINT BASE MDL, NJ 08640"
+  ]
+ },
+ "otv-camp": {
+  "lines": [
+   "FCI OTISVILLE",
+   "SATELLITE PRISON CAMP",
+   "P.O. BOX 1000",
+   "OTISVILLE, NY 10963"
+  ]
+ },
+ "mdc-brooklyn": {
+  "lines": [
+   "MDC BROOKLYN",
+   "METROPOLITAN DETENTION CENTER",
+   "P.O. BOX 329002",
+   "BROOKLYN, NY 11232"
+  ]
+ },
+ "elr-camp": {
+  "lines": [
+   "FCI EL RENO",
+   "SATELLITE PRISON CAMP",
+   "P.O. BOX 1500",
+   "EL RENO, OK 73036"
+  ],
+  "shared": true
+ },
+ "ftc-oklahomacity": {
+  "lines": [
+   "FTC OKLAHOMA CITY",
+   "FEDERAL TRANSFER CENTER",
+   "P.O. BOX 898801",
+   "OKLAHOMA CITY, OK 73189"
+  ]
+ },
+ "she-camp": {
+  "lines": [
+   "FCI SHERIDAN",
+   "SATELLITE PRISON CAMP",
+   "P.O. BOX 6000",
+   "SHERIDAN, OR 97378"
+  ]
+ },
+ "lew-camp": {
+  "lines": [
+   "FCI LEWISBURG",
+   "SATELLITE PRISON CAMP",
+   "P.O. BOX 1000",
+   "LEWISBURG, PA 17837"
+  ]
+ },
+ "mck-camp": {
+  "lines": [
+   "FCI MCKEAN",
+   "SATELLITE PRISON CAMP",
+   "P.O. BOX 8000",
+   "BRADFORD, PA 16701"
+  ],
+  "shared": true
+ },
+ "sch-camp": {
+  "lines": [
+   "FCI SCHUYLKILL",
+   "SATELLITE PRISON CAMP",
+   "P.O. BOX 670",
+   "MINERSVILLE, PA 17954"
+  ]
+ },
+ "fdc-philadelphia": {
+  "lines": [
+   "FDC PHILADELPHIA",
+   "FEDERAL DETENTION CENTER",
+   "P.O. BOX 562",
+   "PHILADELPHIA, PA 19105"
+  ]
+ },
+ "caa-camp": {
+  "lines": [
+   "USP CANAAN",
+   "SATELLITE PRISON CAMP",
+   "P.O. BOX 200",
+   "WAYMART, PA 18472"
+  ]
+ },
+ "mdc-guaynabo": {
+  "lines": [
+   "MDC GUAYNABO",
+   "METROPOLITAN DETENTION CENTER",
+   "P.O. BOX 2005",
+   "CATANO, RQ 00963"
+  ]
+ },
+ "ben-camp": {
+  "lines": [
+   "FCI BENNETTSVILLE",
+   "SATELLITE PRISON CAMP",
+   "P.O. BOX 52020",
+   "BENNETTSVILLE, SC 29512"
+  ],
+  "shared": true
+ },
+ "edg-camp": {
+  "lines": [
+   "FCI EDGEFIELD",
+   "SATELLITE PRISON CAMP",
+   "P.O. BOX 725",
+   "EDGEFIELD, SC 29824"
+  ],
+  "shared": true
+ },
+ "wil-camp": {
+  "lines": [
+   "FCI WILLIAMSBURG",
+   "SATELLITE PRISON CAMP",
+   "P.O. BOX 340",
+   "SALTERS, SC 29590"
+  ]
+ },
+ "yan": {
+  "lines": [
+   "FPC YANKTON",
+   "FEDERAL PRISON CAMP",
+   "P.O. BOX 700",
+   "YANKTON, SD 57078"
+  ]
+ },
+ "bas-camp": {
+  "lines": [
+   "FCI BASTROP",
+   "SATELLITE PRISON CAMP",
+   "P.O. BOX 629",
+   "BASTROP, TX 78602"
+  ]
+ },
+ "big-camp": {
+  "lines": [
+   "FCI BIG SPRING",
+   "SATELLITE PRISON CAMP",
+   "1900 SIMLER AVE",
+   "BIG SPRING, TX 79720"
+  ],
+  "shared": true
+ },
+ "lat-camp": {
+  "lines": [
+   "FCI LA TUNA",
+   "SATELLITE PRISON CAMP",
+   "LA TUNA SCP",
+   "P.O. BOX 8000",
+   "ANTHONY, NM 88021"
+  ]
+ },
+ "sea-camp": {
+  "lines": [
+   "FCI SEAGOVILLE",
+   "SATELLITE PRISON CAMP",
+   "P.O. BOX 9000",
+   "SEAGOVILLE, TX 75159"
+  ]
+ },
+ "tex-camp": {
+  "lines": [
+   "FCI TEXARKANA",
+   "SATELLITE PRISON CAMP",
+   "P.O. BOX 9300",
+   "TEXARKANA, TX 75505"
+  ]
+ },
+ "thr-camp": {
+  "lines": [
+   "FCI THREE RIVERS",
+   "SATELLITE PRISON CAMP",
+   "P.O. BOX 4200",
+   "THREE RIVERS, TX 78071"
+  ]
+ },
+ "fdc-houston": {
+  "lines": [
+   "FDC HOUSTON",
+   "FEDERAL DETENTION CENTER",
+   "P.O. BOX 526255",
+   "HOUSTON, TX 77052"
+  ]
+ },
+ "car": {
+  "lines": [
+   "FMC CARSWELL",
+   "FEDERAL MEDICAL CENTER",
+   "P.O. BOX 914002",
+   "RIVER OAKS, TX 76114"
+  ]
+ },
+ "crw-camp": {
+  "lines": [
+   "FMC CARSWELL",
+   "SATELLITE PRISON CAMP",
+   "P.O. BOX 914002",
+   "RIVER OAKS, TX 76114"
+  ],
+  "shared": true
+ },
+ "fto": {
+  "lines": [
+   "FMC FORT WORTH",
+   "FEDERAL MEDICAL CENTER",
+   "P.O. BOX 15330",
+   "FORT WORTH, TX 76119"
+  ]
+ },
+ "bry": {
+  "lines": [
+   "FPC BRYAN",
+   "FEDERAL PRISON CAMP",
+   "P.O. BOX 2149",
+   "BRYAN, TX 77805"
+  ]
+ },
+ "pet-camp": {
+  "lines": [
+   "FCI PETERSBURG LOW",
+   "SATELLITE PRISON CAMP",
+   "P.O. BOX 1000",
+   "PETERSBURG, VA 23804"
+  ]
+ },
+ "lee-camp": {
+  "lines": [
+   "USP LEE",
+   "SATELLITE PRISON CAMP",
+   "P.O. BOX 644",
+   "JONESVILLE, VA 24263"
+  ]
+ },
+ "fdc-seatac": {
+  "lines": [
+   "FDC SEATAC",
+   "FEDERAL DETENTION CENTER",
+   "P.O. BOX 13900",
+   "SEATTLE, WA 98198"
+  ]
+ },
+ "bec-camp": {
+  "lines": [
+   "FCI BECKLEY",
+   "SATELLITE PRISON CAMP",
+   "P.O. BOX 350",
+   "BEAVER, WV 25813"
+  ]
+ },
+ "gil-camp": {
+  "lines": [
+   "FCI GILMER",
+   "SATELLITE PRISON CAMP",
+   "P.O. BOX 7000",
+   "GLENVILLE, WV 26351"
+  ]
+ },
+ "mcd-camp": {
+  "lines": [
+   "FCI MCDOWELL",
+   "SATELLITE PRISON CAMP",
+   "P.O. BOX 1009",
+   "WELCH, WV 24801"
+  ]
+ },
+ "ald": {
+  "lines": [
+   "FPC ALDERSON",
+   "FEDERAL PRISON CAMP",
+   "GLEN RAY RD. BOX A",
+   "ALDERSON, WV 24910"
+  ]
+ },
+ "mrg": {
+  "lines": [
+   "FPC MORGANTOWN",
+   "FEDERAL PRISON CAMP",
+   "P.O. BOX 1000",
+   "MORGANTOWN, WV 26507"
+  ]
+ },
+ "haz-camp": {
+  "lines": [
+   "USP HAZELTON",
+   "SATELLITE PRISON CAMP",
+   "P.O. BOX 2000",
+   "BRUCETON MILLS, WV 26525"
+  ]
+ }
+}

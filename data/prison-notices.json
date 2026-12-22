@@ -1,0 +1,37 @@
+{
+ "BML": {
+  "label": "Closing",
+  "date": "2026-07-01",
+  "text": "BOP announced on July 1, 2026 that it will close FCI Beaumont Low. It hasn’t given a date. People are still held here, so check where someone is before you mail anything.",
+  "sourceUrl": "https://www.bop.gov/news/pdfs/20260701_pr_facility_closures.pdf",
+  "sourceName": "Bureau of Prisons"
+ },
+ "BIG": {
+  "label": "Closing",
+  "date": "2026-07-01",
+  "text": "BOP announced on July 1, 2026 that it will close FCI Big Spring and its camp. It hasn’t given a date. The headcount is falling, so check where someone is before you mail anything.",
+  "sourceUrl": "https://www.bop.gov/news/pdfs/20260701_pr_facility_closures.pdf",
+  "sourceName": "Bureau of Prisons"
+ },
+ "LAT": {
+  "label": "Closing",
+  "date": "2026-07-01",
+  "text": "BOP announced on July 1, 2026 that it will close FCI La Tuna, its low-security satellite and its camp. It hasn’t given a date. The headcount is falling, so check where someone is before you mail anything.",
+  "sourceUrl": "https://www.bop.gov/news/pdfs/20260701_pr_facility_closures.pdf",
+  "sourceName": "Bureau of Prisons"
+ },
+ "PET": {
+  "label": "Closing",
+  "date": "2026-07-01",
+  "text": "BOP announced on July 1, 2026 that it will close FCI Petersburg Low. Its headcount report no longer lists anyone in the low-security prison, only at the camp.",
+  "sourceUrl": "https://www.bop.gov/news/pdfs/20260701_pr_facility_closures.pdf",
+  "sourceName": "Bureau of Prisons"
+ },
+ "ALI": {
+  "label": "Changing to a men’s prison",
+  "date": "2026-03-08",
+  "text": "FCI Aliceville is switching from holding women to holding men, according to a BOP staff memo Forbes published in March 2026. BOP hasn’t announced it publicly and still lists Aliceville as a women’s prison. The headcount has dropped a lot, so check where someone is before you mail anything.",
+  "sourceUrl": "https://www.forbes.com/sites/walterpavlo/2026/03/08/bureau-of-prisons-changes-missions-on-some-facilities",
+  "sourceName": "Forbes"
+ }
+}
