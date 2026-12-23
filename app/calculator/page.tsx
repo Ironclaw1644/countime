@@ -39,7 +39,7 @@ const METHOD: { step: string; body: string; cite: SourceId[] }[] = [
   },
   {
     step: 'FSA time credits',
-    body: '10 days for every 30 days of successful participation, 15 for minimum and low risk. Like BOP’s own projection, we count completed 30-day periods and stop earning at transfer. Time waiting to reach prison earns 10. Once there, everyone earns 10 for seven more periods, until the second risk check. Then minimum and low risk move to 15. Medium and high stay at 10. Under the rule in effect from September 30, 2026, earning starts the day the sentence starts. Under the old rule it started on arrival at the prison. The calculator shows both when they differ.',
+    body: '10 days for every 30 days of successful participation, 15 for minimum and low risk. Like BOP’s own projection, we count completed 30-day periods and stop earning at transfer. Time waiting to reach prison earns 10. Once there, everyone earns 10 for seven more periods, until the second risk check. Then minimum and low risk move to 15. Medium and high stay at 10. Under the rule in effect from September 30, 2026, earning starts the day the sentence starts. Under the old rule it started on arrival at the prison. The calculator shows both when they differ. Nothing before December 21, 2018, the day the First Step Act became law, earns credits, so for older sentences we start them that day.',
     cite: ['usc-3632d4', 'cfr-523-42', 'ps-5410', 'fr-2026-17752'],
   },
   {
@@ -69,6 +69,11 @@ const UNSETTLED = [
     t: 'When the 15-day rate starts',
     b: 'The statute gives 15 days per 30 after two consecutive minimum/low assessments. Those checks happen at your prison: one within 28 days of arriving, the next 180 days later (90 if you have under a year left). BOP’s examples switch after the seventh 30-day period from arrival, so we count from arrival too. Real dates vary.',
     cite: ['usc-3632d4', 'cfr-523-42', 'ps-5410'] as SourceId[],
+  },
+  {
+    t: 'Sentences from before 2019',
+    b: 'Credits can’t go back past December 21, 2018, but BOP’s risk checks didn’t start until later. We count seven 30-day periods at 10 from that day, then 15 for minimum and low risk. BOP’s own count for those first years can differ. Good conduct time still counts on the whole sentence.',
+    cite: ['cfr-523-42', 'usc-3632d4'] as SourceId[],
   },
   {
     t: '“365 days” or “12 months”',

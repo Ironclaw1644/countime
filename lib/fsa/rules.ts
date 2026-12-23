@@ -115,7 +115,7 @@ export const SOURCES: Record<SourceId, Source> = {
     title: 'Earning FSA time credits',
     url: 'https://www.ecfr.gov/current/title-28/chapter-V/subchapter-B/part-523/subpart-E/section-523.42',
     quote:
-      'For every thirty-day period that an eligible inmate has successfully participated in EBRR Programs or PAs … that inmate will earn ten days of FSA Time Credits. … an additional five days … if the inmate: (i) Is determined by the Bureau to be at a minimum or low risk for recidivating; and (ii) Has maintained a consistent minimum or low risk of recidivism over the most recent two consecutive risk and needs assessments',
+      'An inmate cannot earn FSA Time Credits for programming or activities in which he or she participated before December 21, 2018, the date of enactment of the First Step Act of 2018. … For every thirty-day period that an eligible inmate has successfully participated in EBRR Programs or PAs … that inmate will earn ten days of FSA Time Credits. … an additional five days … if the inmate: (i) Is determined by the Bureau to be at a minimum or low risk for recidivating; and (ii) Has maintained a consistent minimum or low risk of recidivism over the most recent two consecutive risk and needs assessments',
   },
   'cfr-523-44': {
     id: 'cfr-523-44',
@@ -188,6 +188,8 @@ export const RULES = {
   ],
   /** PS 5410.01 §11 — RDAP's community-based treatment component. */
   rdapCommunityTreatmentDays: 120,
+  /** 28 CFR 523.42(b)(1); § 3632(d)(4)(B)(i) — nothing before enactment earns credit. */
+  fsaEnacted: '2018-12-21',
   /** 91 FR 55740 — the interim rule that starts credits when the sentence commences. */
   ftcRuleEffective: '2026-09-30',
   /** 91 FR 55742 — BOP's average, sentencing to arrival at the designated prison, 2023–2025 (66.06 days). */
@@ -207,6 +209,7 @@ export const RULE_SOURCES: Record<keyof typeof RULES, SourceId[]> = {
   rdapMaxMonths: ['usc-3621e', 'cfr-550-55'],
   rdapTiers: ['ps-5331'],
   rdapCommunityTreatmentDays: ['ps-5410'],
+  fsaEnacted: ['cfr-523-42', 'usc-3632d4'],
   ftcRuleEffective: ['fr-2026-17752'],
   avgDaysSentencingToArrival: ['fr-2026-17752'],
 };

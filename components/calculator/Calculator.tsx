@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useId, useMemo, useState, useSyncExternalStore } from 'react';
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { usePathname, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import {
   calculate,
@@ -17,6 +17,7 @@ import {
   type StartMode,
 } from '@/lib/fsa/calc';
 import { RULES, SOURCES, type SourceId } from '@/lib/fsa/rules';
+import { DateField, lengthPatch, MONTHS_MAX, UnitField, YEARS_MAX } from './fields';
 import { Timeline } from './Timeline';
 import { RULE_GUIDE_HREF } from '@/components/news/RuleCallout';
 import { cn } from '@/lib/cn';
@@ -35,6 +36,12 @@ const ymd = (y: number, m: number, d: number) =>
     .map(([n, u]) => `${n} ${u}${n === 1 ? '' : 's'}`)
     .join(', ') || '0 days';
 
+/** "10 years (120 months)", the two ways a judgment and a family say the same thing. */
+const termWords = (months: number, days: number) => {
+  const words = ymd(Math.floor(months / 12), months % 12, days);
+  return months > 12 ? `${words} (${months} months${days ? ` and ${days} day${days === 1 ? '' : 's'}` : ''})` : words;
+};
+
 const RISKS: { v: Risk; label: string }[] = [
   { v: 'minimum', label: 'Minimum' },
   { v: 'low', label: 'Low' },
@@ -48,17 +55,19 @@ const RISKS: { v: Risk; label: string }[] = [
  */
 export function Calculator() {
   const params = useSearchParams();
-  const router = useRouter();
   const pathname = usePathname();
   const [input, setInput] = useState<CalcInput>(() => (params.size ? fromSearchParams(params) : DEFAULT_INPUT));
   const result = useMemo(() => calculate(input), [input]);
   const [copied, setCopied] = useState(false);
+  const sentencedYear = Number(input.sentenced.slice(0, 4));
 
   const update = (patch: Partial<CalcInput>) => {
     const next = { ...input, ...patch };
     setInput(next);
     const qs = toSearchParams(next).toString();
-    router.replace(`${pathname}?${qs}`, { scroll: false });
+    // Straight to the address bar: router.replace waits on the server, so a
+    // quick refresh or share could lose the last thing typed.
+    window.history.replaceState(null, '', `${pathname}?${qs}`);
   };
 
   const share = async () => {
@@ -87,20 +96,23 @@ export function Calculator() {
         <Fieldset legend="Your sentence">
           <Field label="How much time did you get?" sub="Term of imprisonment imposed" group>
             <div className="grid grid-cols-3 gap-3">
-              <UnitField unit="years" value={input.years} max={60} onChange={(v) => update({ years: v })} />
-              <UnitField unit="months" value={input.months} max={11} onChange={(v) => update({ months: v })} />
-              <UnitField unit="days" value={input.days} max={30} onChange={(v) => update({ days: v })} optional />
+              <UnitField label="Sentence" unit="years" value={input.years} max={YEARS_MAX} onChange={(v) => update(lengthPatch(input.years, input.months, { years: v }))} />
+              <UnitField label="Sentence" unit="months" value={input.months} max={MONTHS_MAX} onChange={(v) => update(lengthPatch(input.years, input.months, { months: v }))} />
+              <UnitField label="Sentence" unit="days" value={input.days} max={999} onChange={(v) => update({ days: v })} optional />
             </div>
+            <p className="mt-2 text-xs text-ink-soft">
+              {result.sentenceMonths + input.days > 0 ? (
+                <>
+                  Figuring for <strong className="font-semibold text-ink">{termWords(result.sentenceMonths, input.days)}</strong>. You
+                  can put it all in months, like 120.
+                </>
+              ) : (
+                'Put in the sentence to see dates.'
+              )}
+            </p>
           </Field>
-          <Field label="When were you sentenced?">
-            <input
-              type="date"
-              value={input.sentenced}
-              min="2018-12-21"
-              max="2060-12-31"
-              onChange={(e) => e.target.value && update({ sentenced: e.target.value })}
-              className="input"
-            />
+          <Field label="When were you sentenced?" group>
+            <DateField label="Sentencing date" value={input.sentenced} onChange={(v) => v && update({ sentenced: v })} />
           </Field>
           <Field label="Were you locked up when you were sentenced?" group>
             <Segmented
@@ -117,44 +129,44 @@ export function Calculator() {
             <Field
               label="When did you get to your prison?"
               hint={`The BOP prison you were designated to, not county jail or a holding center. Not there yet? Leave it blank and we’ll use BOP’s average: ${RULES.avgDaysSentencingToArrival} days after sentencing.`}
+              group
             >
-              <span className="flex gap-2">
-                <input
-                  type="date"
-                  value={input.arrived}
-                  min={input.sentenced}
-                  max="2060-12-31"
-                  onChange={(e) => update({ arrived: e.target.value })}
-                  className="input"
-                />
-                {input.arrived && (
-                  <button
-                    type="button"
-                    onClick={() => update({ arrived: '' })}
-                    className="shrink-0 rounded-[3px] border border-rule-strong px-3 text-xs text-ink-muted hover:text-ink"
-                  >
-                    Clear
-                  </button>
-                )}
-              </span>
+              <DateField
+                key={input.arrived ? 'set' : 'empty'}
+                label="Arrival date"
+                value={input.arrived}
+                firstYear={sentencedYear}
+                onChange={(v) => update({ arrived: v })}
+                optional
+              />
+              <TooEarly date={input.arrived} sentenced={input.sentenced} />
+              {input.arrived && (
+                <button
+                  type="button"
+                  onClick={() => update({ arrived: '' })}
+                  className="mt-2 text-xs text-ink-muted underline underline-offset-4 hover:text-ink"
+                >
+                  Clear this date
+                </button>
+              )}
             </Field>
           ) : (
-            <Field label="What day do you report to prison?" hint="Your self-surrender date. Your sentence starts that day.">
-              <input
-                type="date"
+            <Field label="What day do you report to prison?" hint="Your self-surrender date. Your sentence starts that day." group>
+              <DateField
+                label="Report date"
                 value={input.surrender}
-                min={input.sentenced}
-                max="2060-12-31"
-                onChange={(e) => e.target.value && update({ surrender: e.target.value })}
-                className="input"
+                firstYear={sentencedYear}
+                onChange={(v) => update({ surrender: v })}
+                optional
               />
+              <TooEarly date={input.surrender} sentenced={input.sentenced} />
             </Field>
           )}
           <PriorCustody input={input} update={update} />
         </Fieldset>
 
         <Fieldset legend="First Step Act">
-          {input.startMode === 'custody' && (
+          {input.startMode === 'custody' && !(result.earningFromAct && !result.compare) && (
             <Field
               label="When do your credits start?"
               hint="A new BOP rule took effect September 30, 2026. Under it, credits can start the day your sentence starts, not the day you get to your prison."
@@ -268,7 +280,7 @@ export function Calculator() {
               hint="If you have BOP’s sentence computation, enter its prior-custody day count here. It replaces the years and months above. 0 = use those."
               value={input.priorExactDays}
               min={0}
-              max={7300}
+              max={20000}
               onChange={(v) => update({ priorExactDays: v })}
             />
             <NumberField
@@ -286,7 +298,7 @@ export function Calculator() {
           type="button"
           onClick={() => {
             setInput(DEFAULT_INPUT);
-            router.replace(pathname, { scroll: false });
+            window.history.replaceState(null, '', pathname);
           }}
           className="mt-6 text-xs text-ink-muted underline underline-offset-4 hover:text-ink"
         >
@@ -341,6 +353,12 @@ function Results({ result: r }: { result: CalcResult }) {
             About <strong className="text-ink">{daysUntil.toLocaleString()}</strong> days from today.
           </p>
         )}
+        {daysUntil !== null && daysUntil < 0 && (
+          <p className="mt-2 max-w-prose text-sm leading-relaxed text-ink-soft">
+            That date has already passed. If they&rsquo;re still inside, check the dates above, then have them ask their
+            case manager for their sentence computation and time credit worksheet.
+          </p>
+        )}
 
         <dl className="mt-8 grid gap-6 border-t border-rule pt-6 sm:grid-cols-3">
           <Big
@@ -393,7 +411,7 @@ function Results({ result: r }: { result: CalcResult }) {
               <Row
                 label="FSA time credits earned"
                 value={`${r.ftc.earnedByRelease.toLocaleString()} days`}
-                sub={`Earned from ${fmtDate(r.earningFrom)}. ${r.ftc.canApply ? `${r.earningFrom < r.arrival ? '10 per 30 days until you reach prison. Then 10' : '10'} for your first ${r.input.basePeriods} periods there, then 15.` : `${r.ftc.ratePer30} per 30 days.`}`}
+                sub={`Earned from ${fmtDate(r.earningFrom)}${r.earningFromAct ? ', the day the First Step Act became law' : ''}. ${r.ftc.canApply ? `${r.earningFrom < r.arrival ? '10 per 30 days until you reach prison. Then 10' : '10'} for ${r.earningFromAct ? 'the' : 'your'} first ${r.input.basePeriods} periods${r.earningFromAct ? '' : ' there'}, then 15.` : `${r.ftc.ratePer30} per 30 days.`}`}
                 cite={r.earningFrom < r.arrival ? ['usc-3632d4', 'ps-5410', 'fr-2026-17752'] : ['usc-3632d4', 'ps-5410']}
               />
             )}
@@ -602,43 +620,6 @@ function NumberField({
   );
 }
 
-/** A number box with its unit written inside it: [ 5  years ]. */
-function UnitField({
-  unit,
-  value,
-  max,
-  optional = false,
-  onChange,
-}: {
-  unit: string;
-  value: number;
-  max: number;
-  optional?: boolean;
-  onChange: (v: number) => void;
-}) {
-  return (
-    <label className="block">
-      <span className="relative block">
-        <input
-          type="number"
-          inputMode="numeric"
-          value={Number.isFinite(value) ? value : 0}
-          min={0}
-          max={max}
-          onChange={(e) => onChange(Math.min(max, Math.max(0, Math.floor(Number(e.target.value) || 0))))}
-          onFocus={(e) => e.target.select()}
-          className="input tabular pr-[4.25rem] text-lg"
-          aria-label={unit}
-        />
-        <span aria-hidden className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-xs text-ink-muted">
-          {unit}
-        </span>
-      </span>
-      {optional && <span className="mt-1 block text-2xs text-ink-faint">optional</span>}
-    </label>
-  );
-}
-
 /** Time in custody before sentencing, asked the way people remember it. */
 function PriorCustody({ input, update }: { input: CalcInput; update: (p: Partial<CalcInput>) => void }) {
   const days = priorCustodyDays(input.sentenced, input.priorYears, input.priorMonths, input.priorDays);
@@ -650,9 +631,27 @@ function PriorCustody({ input, update }: { input: CalcInput; update: (p: Partial
       </span>
       <span className="mt-0.5 block text-xs text-ink-faint">Prior custody credit, 18 U.S.C. § 3585(b)</span>
       <div className="mt-2 grid grid-cols-3 gap-3">
-        <UnitField unit="years" value={input.priorYears} max={20} onChange={(v) => update({ priorYears: v })} />
-        <UnitField unit="months" value={input.priorMonths} max={11} onChange={(v) => update({ priorMonths: v })} />
-        <UnitField unit="days" value={input.priorDays} max={30} onChange={(v) => update({ priorDays: v })} optional />
+        <UnitField
+          label="Time before sentencing"
+          unit="years"
+          value={input.priorYears}
+          max={YEARS_MAX}
+          onChange={(v) => {
+            const n = lengthPatch(input.priorYears, input.priorMonths, { years: v });
+            update({ priorYears: n.years, priorMonths: n.months });
+          }}
+        />
+        <UnitField
+          label="Time before sentencing"
+          unit="months"
+          value={input.priorMonths}
+          max={MONTHS_MAX}
+          onChange={(v) => {
+            const n = lengthPatch(input.priorYears, input.priorMonths, { months: v });
+            update({ priorYears: n.years, priorMonths: n.months });
+          }}
+        />
+        <UnitField label="Time before sentencing" unit="days" value={input.priorDays} max={9999} onChange={(v) => update({ priorDays: v })} optional />
       </div>
       {any && input.priorExactDays === 0 && (
         <p className="mt-2 text-xs text-ink-soft">
@@ -673,6 +672,16 @@ function PriorCustody({ input, update }: { input: CalcInput; update: (p: Partial
         </a>
       </p>
     </div>
+  );
+}
+
+/** Said out loud instead of quietly using a different date. */
+function TooEarly({ date, sentenced }: { date: string; sentenced: string }) {
+  if (!date || date >= sentenced) return null;
+  return (
+    <p role="alert" className="mt-2 text-sm text-state-warn">
+      That&rsquo;s before the sentencing date. Check both dates. Until then we&rsquo;re using {fmtDate(sentenced)}.
+    </p>
   );
 }
 

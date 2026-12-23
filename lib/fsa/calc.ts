@@ -24,7 +24,9 @@
  *      can show the difference. Time earned before arrival is always at 10:
  *      both assessments happen at the designated prison (28 and 180 days after
  *      arrival, BOP's seven increments), so that clock starts at arrival, not
- *      at sentencing.
+ *      at sentencing. Nothing done before December 21, 2018, the day the Act
+ *      became law, earns credit (28 CFR 523.42(b)(1)), so for older sentences
+ *      both the earning and the seven increments start that day.
  *   5. Second Chance Act placement (§ 3624(c)) is added on top of the FTC days,
  *      as PS 5410.01 describes the RRC/HC referral: Five-Factor days plus the
  *      FTC days not used for supervised release. BOP decides that number; the
@@ -58,7 +60,7 @@ export type CalcInput = {
   /** ISO date the sentence was imposed. */
   sentenced: string;
   startMode: StartMode;
-  /** ISO date of self-surrender at the designated prison (startMode 'surrender'). */
+  /** ISO date of self-surrender at the designated prison (startMode 'surrender'); '' = not given yet. */
   surrender: string;
   /** ISO date of arrival at the designated prison (startMode 'custody'); '' = not known yet. */
   arrived: string;
@@ -91,10 +93,14 @@ export type CalcInput = {
   scaMonths: number;
 };
 
+/** The most either box takes. A sentence can be entered all in months. */
+export const YEARS_MAX = 99;
+export const MONTHS_MAX = 1200;
+
 export const DEFAULT_INPUT: CalcInput = {
   sentenced: '2026-11-02',
   startMode: 'custody',
-  surrender: '2027-01-04',
+  surrender: '',
   arrived: '',
   years: 5,
   months: 0,
@@ -131,6 +137,8 @@ export type CalcResult = {
   arrivalAssumed: boolean;
   /** The day time credits start to be earned under the chosen rule. */
   earningFrom: string;
+  /** The sentence is older than the First Step Act, so earning starts the day it became law. */
+  earningFromAct: boolean;
   /** § 3585(b) prior-custody credit, in days. */
   priorCustodyDays: number;
   /** Total months imposed (years×12 + months), days ignored — used by RDAP tiers. */
@@ -232,7 +240,8 @@ export function priorCustodyDays(sentenced: string, years: number, months: numbe
 export function startDates(input: CalcInput): { commenced: string; arrival: string; arrivalAssumed: boolean } {
   if (input.startMode === 'surrender') {
     // Self-surrender at the designated prison: both happen the same day.
-    return { commenced: input.surrender, arrival: input.surrender, arrivalAssumed: false };
+    const day = input.surrender || input.sentenced;
+    return { commenced: day, arrival: day, arrivalAssumed: false };
   }
   if (input.arrived) return { commenced: input.sentenced, arrival: input.arrived, arrivalAssumed: false };
   return {
@@ -255,6 +264,8 @@ export function calculate(raw: CalcInput): CalcResult {
   const other: FtcRule = input.rule === 'new' ? 'old' : 'new';
   if (primary.commenced === primary.arrival || !input.fsaEligible) return { ...primary, compare: null };
   const alt = project(input, other);
+  // Already in prison when the Act passed: earning starts that day under either rule.
+  if (alt.earningFrom === primary.earningFrom) return { ...primary, compare: null };
   const newer = input.rule === 'new' ? primary : alt;
   const older = input.rule === 'new' ? alt : primary;
   const gain = diffDays(parseDate(older.earliestPrerelease), parseDate(newer.earliestPrerelease));
@@ -274,7 +285,10 @@ function project(input: CalcInput, rule: FtcRule): Omit<CalcResult, 'compare'> {
   const { commenced, arrival, arrivalAssumed } = startDates(input);
   const start = parseDate(commenced);
   const arrivalDate = parseDate(arrival);
-  const earnFrom = rule === 'new' ? start : arrivalDate;
+  const act = parseDate(RULES.fsaEnacted);
+  const ruleStart = rule === 'new' ? start : arrivalDate;
+  const earningFromAct = ruleStart < act;
+  const earnFrom = max(ruleStart, act);
   const earningDelayDays = diffDays(earnFrom, start);
 
   const priorDays =
@@ -402,6 +416,14 @@ function project(input: CalcInput, rule: FtcRule): Omit<CalcResult, 'compare'> {
   }
   // The Sept. 30, 2026 rule's caveats (programming still required; silence
   // on earlier time) are shown beside the old-vs-new comparison on the page.
+  if (input.fsaEligible && earningFromAct && afterRdap > act) {
+    notes.push(
+      'The sentence started before the First Step Act became law on December 21, 2018. Nothing before that day earns credits (28 CFR 523.42(b)(1)), so we start them there. We also assume the first seven 30-day periods after that day earned 10 and the rest earned 15. BOP’s first risk checks came later, so its count for 2018 to 2020 can differ.',
+    );
+  }
+  if (input.startMode === 'surrender' && !input.surrender) {
+    notes.push('No report date given, so we started the sentence on the sentencing date. Add the day you report to get the right dates.');
+  }
   if (input.startMode === 'custody' && arrivalAssumed) {
     notes.push(
       `No arrival date given, so we assumed ${RULES.avgDaysSentencingToArrival} days from sentencing to reaching the prison. That’s BOP’s own average for 2023–2025.`,
@@ -438,6 +460,7 @@ function project(input: CalcInput, rule: FtcRule): Omit<CalcResult, 'compare'> {
     arrival,
     arrivalAssumed,
     earningFrom: iso(earnFrom),
+    earningFromAct,
     priorCustodyDays: priorDays,
     sentenceMonths,
     termDays,
@@ -486,16 +509,16 @@ export function sanitize(i: CalcInput): CalcInput {
     ...i,
     sentenced,
     startMode: i.startMode === 'surrender' ? 'surrender' : 'custody',
-    surrender: notBefore(i.surrender, sentenced),
+    surrender: i.surrender ? notBefore(i.surrender, '') : '',
     arrived: i.arrived ? notBefore(i.arrived, '') : '',
     rule: i.rule === 'old' ? 'old' : 'new',
-    years: Math.floor(clamp(i.years, 0, 60)),
-    months: Math.floor(clamp(i.months, 0, 11)),
-    days: Math.floor(clamp(i.days, 0, 30)),
-    priorYears: Math.floor(clamp(i.priorYears, 0, 20)),
-    priorMonths: Math.floor(clamp(i.priorMonths, 0, 11)),
-    priorDays: Math.floor(clamp(i.priorDays, 0, 30)),
-    priorExactDays: Math.floor(clamp(i.priorExactDays, 0, 7300)),
+    years: Math.floor(clamp(i.years, 0, YEARS_MAX)),
+    months: Math.floor(clamp(i.months, 0, MONTHS_MAX)),
+    days: Math.floor(clamp(i.days, 0, 999)),
+    priorYears: Math.floor(clamp(i.priorYears, 0, YEARS_MAX)),
+    priorMonths: Math.floor(clamp(i.priorMonths, 0, MONTHS_MAX)),
+    priorDays: Math.floor(clamp(i.priorDays, 0, 9999)),
+    priorExactDays: Math.floor(clamp(i.priorExactDays, 0, 20000)),
     participation: clamp(i.participation, 0, 1),
     basePeriods: Math.floor(clamp(i.basePeriods, 0, 240)),
     rdapMonths: Math.floor(clamp(i.rdapMonths, 0, RULES.rdapMaxMonths)),
@@ -535,7 +558,7 @@ export function toSearchParams(i: CalcInput): URLSearchParams {
     const v = i[k];
     // The dates always travel, so a shared link survives a change of default.
     const isDate = k === 'sentenced' || (k === 'surrender' && i.startMode === 'surrender');
-    if (v === DEFAULT_INPUT[k] && !isDate) continue;
+    if (v === '' || (v === DEFAULT_INPUT[k] && !isDate)) continue;
     p.set(short, typeof v === 'boolean' ? (v ? '1' : '0') : String(v));
   }
   return p;

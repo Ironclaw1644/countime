@@ -251,5 +251,41 @@ eq('Nothing entered: 0 days', priorCustodyDays('2026-06-15', 0, 0, 0), 0);
   eq('Old link: jail credit read as exact days', legacy.priorExactDays, 30);
 }
 
+// ── 15. Sentences older than the First Step Act (28 CFR 523.42(b)(1)) ─────
+{
+  const old = run({ ...at('2016-06-15'), years: 15, risk: 'low' });
+  eq('2016 sentence: the sentencing year is kept', old.commenced, '2016-06-15');
+  eq('2016 sentence: full term', old.fullTerm, '2031-06-14');
+  eq('2016 sentence: credits start Dec 21, 2018', [old.earningFrom, old.earningFromAct], ['2018-12-21', true]);
+  // Count by hand from the Act: n whole 30-day periods, 7 at 10 and the rest at 15.
+  const D = (s: string) => Date.parse(`${s}T00:00:00Z`) / 86_400_000;
+  const n = Math.floor((D(old.ftc.prereleaseDate!) - D('2018-12-21')) / 30);
+  eq('2016 sentence: credits = 7×10 + (n−7)×15 from the Act', old.ftc.earnedByRelease, 70 + (n - 7) * 15);
+  eq('2016 sentence: days served + credits reach the release date', D(old.ftc.prereleaseDate!) + old.ftc.earnedByRelease >= D(old.afterRdap), true);
+  const inside = run({ sentenced: '2016-06-15', startMode: 'custody', arrived: '', years: 15 });
+  eq('In prison before the Act: both credit rules agree, nothing to compare', inside.compare, null);
+  const after = run({ sentenced: '2018-12-21', startMode: 'custody', arrived: '2018-12-21', years: 5 });
+  eq('Sentenced the day of the Act: not treated as older', after.earningFromAct, false);
+  const straddle = run({ sentenced: '2018-11-21', startMode: 'custody', arrived: '2019-02-19', years: 10 });
+  eq('Sentenced before, arrived after: new rule earns from the Act', straddle.earningFrom, '2018-12-21');
+  eq('…old rule from arrival', run({ sentenced: '2018-11-21', startMode: 'custody', arrived: '2019-02-19', years: 10, rule: 'old' }).earningFrom, '2019-02-19');
+  const done = run({ ...at('2010-01-01'), years: 5 });
+  eq('Finished before the Act: no credits', [done.ftc.earnedByRelease, done.projectedRelease], [0, done.statutoryRelease]);
+  eq('1995 sentence keeps its date', run({ ...at('1995-03-10'), years: 40 }).commenced, '1995-03-10');
+}
+
+// ── 16. Sentences typed in months, long terms, missing report date ────────
+{
+  const strip = (r: ReturnType<typeof run>) => [r.fullTerm, r.gctDays, r.projectedRelease, r.ftc.prereleaseDate, r.sentenceMonths];
+  for (const [m, y, mo] of [[120, 10, 0], [18, 1, 6], [360, 30, 0], [97, 8, 1]] as const)
+    eq(`${m} months = ${y} years ${mo} months`, strip(run({ ...at('2025-01-01'), years: 0, months: m })), strip(run({ ...at('2025-01-01'), years: y, months: mo })));
+  eq('75 years is kept', run({ ...at('2025-01-01'), years: 75 }).input.years, 75);
+  eq('18 months held before sentencing', run({ priorMonths: 18 }).priorCustodyDays, run({ priorYears: 1, priorMonths: 6 }).priorCustodyDays);
+  const none = run({ sentenced: '2016-06-15', startMode: 'surrender', surrender: '' });
+  eq('No report date: starts on the sentencing date, not in the future', none.commenced, '2016-06-15');
+  const url: CalcInput = { ...DEFAULT_INPUT, sentenced: '2009-04-02', startMode: 'surrender', years: 0, months: 240 };
+  eq('Old date and months survive a shared link', fromSearchParams(toSearchParams(url)), url);
+}
+
 console.log(`\nverify:fsa-calc — ${passes} passed, ${failures} failed`);
 if (failures > 0) process.exit(1);
