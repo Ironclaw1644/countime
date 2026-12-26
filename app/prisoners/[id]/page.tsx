@@ -175,7 +175,7 @@ export default async function PrisonerPage({ params, searchParams }: Props) {
           <p className={body}>
             We haven&rsquo;t checked {first}&rsquo;s case, and {first} didn&rsquo;t sign up for this page. The prison
             details come from the Bureau of Prisons&rsquo; public locator, checked {checked}. Any sentence or type of
-            charge shown was sorted automatically from a Justice Department announcement and could be wrong. People get moved, so{' '}
+            charge shown was matched automatically from public court and Justice Department records and could be wrong. People get moved, so{' '}
             <a href="https://www.bop.gov/inmateloc/" target="_blank" rel="noopener noreferrer" className="text-accent underline underline-offset-4">
               confirm where they are
             </a>{' '}
