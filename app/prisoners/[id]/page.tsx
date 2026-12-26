@@ -5,10 +5,10 @@ import { notFound } from 'next/navigation';
 import { Container } from '@/components/ui/Container';
 import { ButtonLink } from '@/components/ui/Button';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
-import { CopyBlock } from '@/components/prisoners/CopyBlock';
 import { NameReveal } from '@/components/prisoners/NameReveal';
 import { PickButton } from '@/components/prisoners/PickButton';
 import { RemoveForm } from '@/components/prisoners/RemoveForm';
+import { AmazonSteps, Envelope, MoneyGramSteps, WesternUnionSteps, type Recipient } from '@/components/send/HowTo';
 import { pageMetadata } from '@/lib/seo';
 import { CASE_LABEL, FILTER_KEYS, fullName, getPrisoner, readChoices, releaseText, sentenceText } from '@/lib/prisoners';
 import { pick } from '../actions';
@@ -42,16 +42,22 @@ export default async function PrisonerPage({ params, searchParams }: Props) {
   const name = fullName(person);
   const first = name.split(' ')[0];
   const committed = [person.first_name, person.middle_name, person.last_name, person.suffix].filter(Boolean).join(' ');
-  const account = person.reg.replace('-', '') + person.last_name.toUpperCase().replace(/[^A-Z]/g, '');
-  const address = [
-    `${committed} ${person.reg}`,
-    prison.mail_name,
-    prison.street,
-    prison.street2,
-    `${prison.city}, ${prison.state} ${prison.zip}`,
-  ]
-    .filter(Boolean)
-    .join('\n');
+  // At FCI Hazelton the women's side has its own P.O. box; BOP lists it apart from the men's.
+  const women = prison.code === 'HAF' && person.sex === 'Female';
+  const to: Recipient = {
+    name: committed.toUpperCase(),
+    reg: person.reg,
+    lastName: person.last_name,
+    mail: {
+      prison: prison.mail_name.toUpperCase(),
+      street: women ? 'P.O. BOX 3000' : prison.street,
+      // One prison's second line is a note to the mail room, not part of the address.
+      street2: women ? 'SECURE FEMALE FACILITY' : /LEGAL MAIL/i.test(prison.street2) ? undefined : prison.street2 || undefined,
+      city: prison.city.toUpperCase(),
+      state: prison.state,
+      zip: prison.zip,
+    },
+  };
   const softcoverAnySource = prison.security === 'Low' || prison.security === 'Minimum';
   const checked = new Date(`${person.bop_checked_at}T00:00:00Z`).toLocaleDateString('en-US', {
     month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC',
@@ -109,10 +115,13 @@ export default async function PrisonerPage({ params, searchParams }: Props) {
         <section aria-labelledby="write">
           <h2 id="write" className={h2}>Write a letter</h2>
           <p className={body}>
-            Put this on the envelope exactly, with your own return address. Staff open regular mail
-            and may read it. Keep it to a plain letter, and never put cash or a check in with it.
+            Write it on the envelope just like this, with your own address in the top corner. Use a plain white envelope
+            and white paper, because some prisons turn away anything else.
           </p>
-          <div className="mt-5 max-w-xl"><CopyBlock label="Mailing address" text={address} /></div>
+          <div className="mt-6"><Envelope to={to} /></div>
+          <p className={body}>
+            Staff open regular mail and may read it. Keep it to a plain letter, and never put cash or a check in with it.
+          </p>
           {prison.has_camp && (
             <p className="mt-3 max-w-prose text-sm leading-relaxed text-ink-muted">
               This prison also has a camp. The Bureau&rsquo;s locator doesn&rsquo;t say which side someone is on, but the
@@ -127,29 +136,13 @@ export default async function PrisonerPage({ params, searchParams }: Props) {
         <section aria-labelledby="money">
           <h2 id="money" className={h2}>Put money on their books</h2>
           <p className={body}>
-            You pay Western Union or MoneyGram directly and they charge a fee. Countime never touches the money. Sent
-            between 7 a.m. and 9 p.m. Eastern, it usually posts in 2 to 4 hours.
+            Pick one. You pay Western Union or MoneyGram directly and they charge a fee. Countime never touches the money.
+            Sent between 7 a.m. and 9 p.m. Eastern, it usually shows up in 2 to 4 hours.
           </p>
-          <div className="mt-5 grid gap-4 lg:grid-cols-2">
-            <CopyBlock label="Account number" text={account} />
-            <CopyBlock label="Full name" text={committed} />
-          </div>
-          <div className="mt-6 grid gap-6 lg:grid-cols-2">
-            <div>
-              <h3 className="text-xl text-ink">Western Union</h3>
-              <p className="mt-2 leading-relaxed text-ink-soft">
-                Facility: Federal Bureau of Prisons. Code city: FBOP, DC. Attention line: the full name above.
-              </p>
-              <ButtonLink href="https://www.send2corrections.com/" external variant="outline" className="mt-4">Open Western Union</ButtonLink>
-            </div>
-            <div>
-              <h3 className="text-xl text-ink">MoneyGram</h3>
-              <p className="mt-2 leading-relaxed text-ink-soft">
-                Receive code: 7932. Company: Federal Bureau of Prisons, Washington, DC. Up to $300 online.
-              </p>
-              <ButtonLink href="https://www.moneygram.com/mgo/us/en/paybills" external variant="outline" className="mt-4">Open MoneyGram</ButtonLink>
-            </div>
-          </div>
+          <h3 className="mt-10 text-xl text-ink">Western Union, step by step</h3>
+          <div className="mt-6"><WesternUnionSteps to={to} /></div>
+          <h3 className="mt-14 border-t border-rule pt-10 text-xl text-ink">MoneyGram, step by step</h3>
+          <div className="mt-6"><MoneyGramSteps to={to} /></div>
           <p className={body}>
             Check the number and name twice. Money sent to the wrong account may not come back. Small amounts go
             further: if someone owes fines or restitution, larger deposits can raise what they&rsquo;re asked to pay.
@@ -159,9 +152,10 @@ export default async function PrisonerPage({ params, searchParams }: Props) {
         <section aria-labelledby="books">
           <h2 id="books" className={h2}>Send a book</h2>
           <p className={body}>
-            Order from a bookstore or the publisher and ship it to the mailing address above. Put the register number
-            next to the name. Paperbacks are the safest pick.
+            The easiest way is a <strong className="text-ink">new</strong> paperback from Amazon, sent straight to the
+            prison.
           </p>
+          <div className="mt-7"><AmazonSteps to={to} /></div>
           <p className={body}>
             {softcoverAnySource
               ? 'This is a low or minimum security prison, so you can also mail paperbacks yourself. Hardcovers still have to come from a store, book club or publisher.'

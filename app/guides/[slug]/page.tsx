@@ -8,6 +8,7 @@ import { TallyMark } from '@/components/ui/Tally';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { FaqList } from '@/components/seo/FaqList';
 import { GUIDES, GUIDE_SOURCES, getGuide, type Block, type GuideSourceId } from '@/data/guides';
+import { AmazonSteps, Envelope, EXAMPLE, MoneyGramSteps, WesternUnionSteps } from '@/components/send/HowTo';
 import { PICKER_LIVE } from '@/lib/flags';
 import { SCRIPTURE } from '@/data/scripture';
 import { JsonLd, articleLd, faqLd, pageMetadata } from '@/lib/seo';
@@ -226,6 +227,20 @@ function BlockView({ block, num }: { block: Block; num: (id: GuideSourceId) => n
         {block.p}
         <Cites ids={block.cite} num={num} />
       </p>
+    );
+  if ('show' in block)
+    return (
+      <div className="text-base">
+        {block.show === 'envelope' && <Envelope to={EXAMPLE} />}
+        {block.show === 'western-union' && <WesternUnionSteps to={EXAMPLE} />}
+        {block.show === 'moneygram' && <MoneyGramSteps to={EXAMPLE} />}
+        {block.show === 'amazon' && <AmazonSteps to={EXAMPLE} />}
+        {block.cite && (
+          <p className="mt-3 text-xs text-ink-muted">
+            Source <Cites ids={block.cite} num={num} />
+          </p>
+        )}
+      </div>
     );
   if ('list' in block)
     return (

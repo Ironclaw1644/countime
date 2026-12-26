@@ -31,7 +31,10 @@ export type GuideSourceId =
   | 'cfr-545-11'
   | 'ps-5265'
   | 'bop-communications'
-  | 'bop-trulincs';
+  | 'bop-trulincs'
+  | 'bop-handbook-ali'
+  | 'bop-handbook-bas'
+  | 'bop-handbook-mck';
 
 export const GUIDE_SOURCES: Record<GuideSourceId, Omit<Source, 'id'> & { id: GuideSourceId }> = {
   ...(SOURCES as Record<keyof typeof SOURCES, Omit<Source, 'id'> & { id: GuideSourceId }>),
@@ -209,12 +212,38 @@ export const GUIDE_SOURCES: Record<GuideSourceId, Omit<Source, 'id'> & { id: Gui
     quote:
       'Inmates can only send and receive electronic messages from individuals on their approved contact list.',
   },
+  'bop-handbook-ali': {
+    id: 'bop-handbook-ali',
+    cite: 'FCI Aliceville, A&O Handbook',
+    title: 'Incoming mail',
+    url: 'https://www.bop.gov/locations/institutions/ali/ali_ao-handbook.pdf',
+    quote:
+      'All incoming general correspondence envelopes and paper must be in white color.',
+  },
+  'bop-handbook-bas': {
+    id: 'bop-handbook-bas',
+    cite: 'FCI Bastrop, A&O Handbook',
+    title: 'Incoming mail',
+    url: 'https://www.bop.gov/locations/institutions/bas/bas_ao-handbook.pdf',
+    quote:
+      'All incoming general correspondence will be photocopied and you will be provided a black and white photocopy of the correspondence.',
+  },
+  'bop-handbook-mck': {
+    id: 'bop-handbook-mck',
+    cite: 'FCI McKean, A&O Handbook',
+    title: 'Incoming publications',
+    url: 'https://www.bop.gov/locations/institutions/mck/mck_ao-handbook.pdf',
+    quote:
+      'If the address/sender proves to be a domestic residence or third-party seller, the publication(s) will not be accepted and will be rejected.',
+  },
 };
 
 export type Block =
   | { p: string; cite?: GuideSourceId[] }
   | { list: string[]; cite?: GuideSourceId[] }
-  | { note: string; cite?: GuideSourceId[] };
+  | { note: string; cite?: GuideSourceId[] }
+  /** A picture or step-by-step from components/send/HowTo.tsx */
+  | { show: 'envelope' | 'western-union' | 'moneygram' | 'amazon'; cite?: GuideSourceId[] };
 
 export type Guide = {
   slug: string;
@@ -771,7 +800,7 @@ export const GUIDES: Guide[] = [
       'Write a prisoner for free, with no app, account or fees. How to find a federal inmate’s mailing address, what to put on the envelope and what gets a letter rejected.',
     readingTime: 3,
     published: '2026-12-20',
-    updated: '2026-12-20',
+    updated: '2026-12-26',
     lede:
       'All it takes is paper, a stamp, their full name and their register number. You can find both on the Bureau of Prisons website, and nobody has to sign up for anything.',
     sections: [
@@ -790,13 +819,12 @@ export const GUIDES: Guide[] = [
         heading: 'Address the envelope',
         blocks: [
           {
-            list: [
-              'Line 1: their full name and register number',
-              'Line 2: the name of the prison',
-              'Line 3: the P.O. box or street the prison lists for mail',
-              'Line 4: city, state and ZIP code',
-              'Top left corner: your own name and address',
-            ],
+            p: 'Write it just like this. Their name and register number go on the first line together, and the prison’s mail address goes under it. Your own name and address go in the top left corner.',
+          },
+          { show: 'envelope' },
+          {
+            p: 'Use a plain white envelope and white paper. Some federal prisons turn away anything else, and some give people a photocopy of the letter instead of the real one.',
+            cite: ['bop-handbook-ali', 'bop-handbook-bas'],
           },
           {
             p: 'Use their legal name, not a nickname.',
@@ -945,7 +973,7 @@ export const GUIDES: Guide[] = [
       'Three ways to send money to a federal inmate: Western Union, MoneyGram or a money order. The exact account number, codes, address and how long each one takes.',
     readingTime: 4,
     published: '2026-12-20',
-    updated: '2026-12-20',
+    updated: '2026-12-26',
     lede:
       'Federal prisons take money three ways, and the first two usually post the same day. Get the name and number exactly right, because money sent to the wrong account may not come back.',
     keyFacts: [
@@ -969,33 +997,12 @@ export const GUIDES: Guide[] = [
         ],
       },
       {
-        heading: 'Western Union',
-        blocks: [
-          {
-            list: [
-              'Online at send2corrections.com, in the Send2Corrections app, or at a Western Union location',
-              'Account number: 8 digits and last name, like 12345678DOE',
-              'Attention line: their full legal name',
-              'Code city: FBOP, DC',
-            ],
-            cite: ['bop-communications'],
-          },
-        ],
+        heading: 'Western Union, step by step',
+        blocks: [{ show: 'western-union', cite: ['bop-communications'] }],
       },
       {
-        heading: 'MoneyGram',
-        blocks: [
-          {
-            list: [
-              'Online at moneygram.com, up to $300, or at a MoneyGram location',
-              'Company name: Federal Bureau of Prisons, Washington, DC',
-              'Receive code: 7932',
-              'Account number: 8 digits and last name, like 12345678DOE',
-              'Beneficiary: their full legal name',
-            ],
-            cite: ['bop-communications'],
-          },
-        ],
+        heading: 'MoneyGram, step by step',
+        blocks: [{ show: 'moneygram', cite: ['bop-communications'] }],
       },
       {
         heading: 'By mail',
@@ -1058,10 +1065,23 @@ export const GUIDES: Guide[] = [
       'How to send books and magazines to a federal inmate: who has to ship them, when you can mail a paperback yourself, and what gets rejected.',
     readingTime: 3,
     published: '2026-12-20',
-    updated: '2026-12-20',
+    updated: '2026-12-26',
     lede:
-      'The safe way works at every federal prison: order a new paperback from a bookstore or the publisher and have them ship it straight to the prison.',
+      'The easiest way is a new paperback from Amazon, shipped straight to the prison. Put their name and register number together on the first line of the address.',
     sections: [
+      {
+        heading: 'Order it on Amazon',
+        blocks: [
+          { show: 'amazon', cite: ['bop-handbook-mck'] },
+          {
+            p: 'The Bureau of Prisons doesn’t name Amazon in its rules. We recommend it because it’s a bookstore that ships new books itself, which is what the rules ask for. A publisher or another bookstore works too.',
+            cite: ['cfr-540-71'],
+          },
+          {
+            p: 'Ask what they want first. Prisons can limit how many books someone keeps.',
+          },
+        ],
+      },
       {
         heading: 'Who can send it',
         blocks: [
@@ -1072,22 +1092,6 @@ export const GUIDES: Guide[] = [
           {
             p: 'Paperbacks and magazines depend on the security level. At medium, high and administrative prisons, they also have to come from the publisher, a book club or a bookstore. At minimum and low security prisons, anyone can mail a paperback or magazine, including you.',
             cite: ['cfr-540-71'],
-          },
-        ],
-      },
-      {
-        heading: 'How to order it',
-        blocks: [
-          {
-            list: [
-              'Look them up at bop.gov/inmateloc for their register number and prison',
-              'Use the prison’s mail address, with their full name and register number on the first line',
-              'Pick new, not used, and make sure the store itself ships it',
-              'Skip gift wrap and extras',
-            ],
-          },
-          {
-            p: 'Ask what they want first. Prisons can limit how many books someone keeps.',
           },
         ],
       },
